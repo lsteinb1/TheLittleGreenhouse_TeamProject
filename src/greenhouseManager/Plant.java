@@ -115,4 +115,11 @@ public abstract class Plant {
 	public Size getSize() {
 		return size;
 	}
+
+	/**
+	 * @return the growthStage
+	 */
+	public GrowthStage getGrowthStage() {
+		return growthStage;
+	}
 }
