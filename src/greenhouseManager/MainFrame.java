@@ -15,7 +15,7 @@ public class MainFrame extends JFrame {
 	 */
 	public MainFrame() {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setSize(800, 600); // placeholder size
         setLayout(new BorderLayout());
         
         this.add(new GraphicsPanel());

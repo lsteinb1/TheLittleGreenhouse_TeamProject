@@ -17,6 +17,10 @@ import javax.imageio.ImageIO;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+/**
+ * TODO
+ */
+@SuppressWarnings("serial")
 public class GraphicsPanel extends JPanel {
 
 	protected MouseEvent mouseEvent;
@@ -44,7 +48,7 @@ public class GraphicsPanel extends JPanel {
 
 
 	@Override
-	protected void paintComponent(Graphics g) { // code modified from https://www.javaspring.net/blog/graphics-java/ and http://docs.oracle.com/javase/tutorial/2d/images/loadimage.html
+	protected void paintComponent(Graphics g) { // some code modified from https://www.javaspring.net/blog/graphics-java/ and http://docs.oracle.com/javase/tutorial/2d/images/loadimage.html
 	    super.paintComponent(g);
 	    Graphics2D g2 = (Graphics2D) g;
 	    
@@ -52,6 +56,7 @@ public class GraphicsPanel extends JPanel {
 	    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
 	                        RenderingHints.VALUE_ANTIALIAS_ON);
 	    
+	    // add background image
 	    BufferedImage background = null;
 	    try {
 	        background = ImageIO.read(new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\background.png"));
@@ -70,10 +75,12 @@ public class GraphicsPanel extends JPanel {
 	    	} catch (IOException e) {
 	    }
 	    
+	    // draw the background, foreground, and dirt layers in that order
 	    g2.drawImage(background, null, 0, 0);
 	    g2.drawImage(foreground, null, 0, 0);
 	    g2.drawImage(dirt, null, 0, 0);
 		
+	    // add images for the test Plot plot1 with a regular and watered version
 		BufferedImage plot1 = null;
 	    try {
 	        plot1 = ImageIO.read(new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\largePlot.png"));
@@ -85,8 +92,10 @@ public class GraphicsPanel extends JPanel {
 	    	} catch (IOException e) {
 	    }
 	    
+	    // the Point that marks the top left corner of plot1, where it gets placed
 	    Point plot1Pos = new Point(475, 320);
 	    
+	    // draws plot1
 	    g2.drawImage(plot1, null, plot1Pos.x, plot1Pos.y);
 	    
 	    if (watered) {
@@ -94,6 +103,7 @@ public class GraphicsPanel extends JPanel {
 	    }
 	    
 	    this.addMouseListener(new MouseListener() {
+	    	// if the mouse is clicked within the bounds of the plot1Pos Point and a 500x500 rectangle starting from it
 	        @Override
             public void mouseClicked(MouseEvent e){
             	Point clicked = e.getPoint();
