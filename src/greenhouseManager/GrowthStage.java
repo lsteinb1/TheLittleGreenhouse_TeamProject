@@ -1,5 +1,5 @@
 package greenhouseManager;
 
-public enum GrowthStageVegetable {
+public enum GrowthStage {
 	SEED, SEEDLING, SPROUT, SMALL_PLANT, PLANT, PRODUCING;
 }

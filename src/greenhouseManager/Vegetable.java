@@ -9,24 +9,20 @@ import edu.princeton.cs.algs4.SymbolDigraph;
  * TODO
  */
 public class Vegetable extends Plant {
-	private GrowthStageVegetable growthStage;
-	
 	/**
-	 * Initializes a vegetable.
-	 * 
 	 * @param name
 	 * @param color
 	 * @param sellPrice
 	 * @param soilWater
-	 * @param plantingReqGraph
-	 * @param growingRedGraph
+	 * @param growingReqGraph
 	 * @param wateringReqs
 	 * @param sunReqs
 	 * @param size
+	 * @param growthStage
 	 */
-	public Vegetable(String name, String color, int sellPrice, double soilWater, SymbolDigraph plantingReqGraph,
-			SymbolDigraph growingRedGraph, WateringReqs wateringReqs, SunReceived sunReqs, Size size) {
-		super(name, color, sellPrice, soilWater, plantingReqGraph, growingRedGraph, wateringReqs, sunReqs, size);
+	public Vegetable(String name, String color, int sellPrice, double soilWater, SymbolDigraph growingReqGraph,
+			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
+		super(name, color, sellPrice, soilWater, growingReqGraph, wateringReqs, sunReqs, size, growthStage);
 		// TODO Auto-generated constructor stub
 	}
 
@@ -41,12 +37,4 @@ public class Vegetable extends Plant {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
-	/**
-	 * @return the growthStage
-	 */
-	public GrowthStageVegetable getGrowthStage() {
-		return growthStage;
-	}
-
 }

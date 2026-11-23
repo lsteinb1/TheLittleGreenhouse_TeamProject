@@ -10,11 +10,11 @@ public abstract class Plant {
 	private String color;
 	private int sellPrice;
 	private double soilWater;
-	private SymbolDigraph plantingReqGraph;
-	private SymbolDigraph growingRedGraph;
+	private SymbolDigraph growingReqGraph;
 	private WateringReqs wateringReqs;
 	private SunReceived sunReqs;
 	private Size size;
+	private GrowthStage growthStage;
 	
 	/**
 	 * Initializes parameters for classes inheriting Plant.
@@ -29,17 +29,17 @@ public abstract class Plant {
 	 * @param sunReqs
 	 * @param size
 	 */
-	public Plant(String name, String color, int sellPrice, double soilWater, SymbolDigraph plantingReqGraph,
-			SymbolDigraph growingRedGraph, WateringReqs wateringReqs, SunReceived sunReqs, Size size) {
+	public Plant(String name, String color, int sellPrice, double soilWater, SymbolDigraph growingReqGraph,
+			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
 		this.name = name;
 		this.color = color;
 		this.sellPrice = sellPrice;
 		this.soilWater = soilWater;
-		this.plantingReqGraph = plantingReqGraph;
-		this.growingRedGraph = growingRedGraph;
+		this.growingReqGraph = growingReqGraph;
 		this.wateringReqs = wateringReqs;
 		this.sunReqs = sunReqs;
 		this.size = size;
+		this.growthStage = growthStage;
 	}
 
 	/**
@@ -82,17 +82,10 @@ public abstract class Plant {
 	}
 
 	/**
-	 * @return the plantingReqGraph
-	 */
-	public SymbolDigraph getPlantingReqGraph() {
-		return plantingReqGraph;
-	}
-
-	/**
 	 * @return the growingRedGraph
 	 */
 	public SymbolDigraph getGrowingRedGraph() {
-		return growingRedGraph;
+		return growingReqGraph;
 	}
 
 	/**
