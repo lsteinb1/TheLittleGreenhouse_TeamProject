@@ -1,6 +1,3 @@
-/**
- * 
- */
 package greenhouseManager;
 
 import edu.princeton.cs.algs4.SymbolDigraph;
@@ -10,9 +7,7 @@ import edu.princeton.cs.algs4.SymbolDigraph;
  */
 public class Vegetable extends Plant {
 	/**
-	 * @param name
-	 * @param color
-	 * @param sellPrice
+	 *
 	 * @param soilWater
 	 * @param growingReqGraph
 	 * @param wateringReqs
@@ -20,9 +15,9 @@ public class Vegetable extends Plant {
 	 * @param size
 	 * @param growthStage
 	 */
-	public Vegetable(String name, String color, int sellPrice, double soilWater, SymbolDigraph growingReqGraph,
+	public Vegetable(double soilWater, SymbolDigraph growingReqGraph,
 			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
-		super(name, color, sellPrice, soilWater, growingReqGraph, wateringReqs, sunReqs, size, growthStage);
+		super(soilWater, growingReqGraph, wateringReqs, sunReqs, size, growthStage);
 		// TODO Auto-generated constructor stub
 	}
 

@@ -1,12 +1,23 @@
 package greenhouseManager;
 
-public class Greenhouse {
-	private int currentDay;
+import edu.princeton.cs.algs4.LinearProbingHashST;
 
-	public Greenhouse() {
-		// TODO Auto-generated constructor stub
-	}
+/**
+ * TODO
+ */
+public class Greenhouse {
+	private int currentDay = 0;
+	private LinearProbingHashST<String, Plant> plantTypes;
 	
+	/**
+	 * @param currentDay
+	 * @param plantTypes
+	 */
+	public Greenhouse(int currentDay, LinearProbingHashST<String, Plant> plantTypes) {
+		this.currentDay = currentDay;
+		this.plantTypes = plantTypes;
+	}
+
 	/**
 	 * TODO
 	 */
@@ -19,5 +30,12 @@ public class Greenhouse {
 	 */
 	public int getCurrentDay() {
 		return currentDay;
+	}
+
+	/**
+	 * @return the plantTypes
+	 */
+	public LinearProbingHashST<String, Plant> getPlantTypes() {
+		return plantTypes;
 	}
 }

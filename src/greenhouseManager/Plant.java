@@ -5,10 +5,7 @@ import edu.princeton.cs.algs4.SymbolDigraph;
 /**
  * TODO
  */
-public abstract class Plant {
-	private String name;
-	private String color;
-	private int sellPrice;
+public abstract class Plant extends Item {
 	private double soilWater;
 	private SymbolDigraph growingReqGraph;
 	private WateringReqs wateringReqs;
@@ -29,11 +26,9 @@ public abstract class Plant {
 	 * @param sunReqs
 	 * @param size
 	 */
-	public Plant(String name, String color, int sellPrice, double soilWater, SymbolDigraph growingReqGraph,
+	public Plant(double soilWater, SymbolDigraph growingReqGraph,
 			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
-		this.name = name;
-		this.color = color;
-		this.sellPrice = sellPrice;
+		super();
 		this.soilWater = soilWater;
 		this.growingReqGraph = growingReqGraph;
 		this.wateringReqs = wateringReqs;
