@@ -1,5 +1,8 @@
 package greenhouseManager;
 
+/**
+ * TODO
+ */
 public abstract class Item {
 	String name;
 	String color;
