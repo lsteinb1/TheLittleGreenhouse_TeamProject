@@ -16,21 +16,17 @@ public abstract class Plant extends Item {
 	/**
 	 * Initializes parameters for classes inheriting Plant.
 	 * 
-	 * @param name
-	 * @param color
-	 * @param sellPrice
-	 * @param soilWater
-	 * @param plantingReqGraph
-	 * @param growingRedGraph
+	 * @param soilWater - The amount of water in the soil of the plant.
+	 * @param plantingReqGraph - A graph outlining the requirements for planting.
+	 * @param growingRedGraph - A graph outlining the requirements for growing.
 	 * @param wateringReqs
 	 * @param sunReqs
 	 * @param size
 	 */
-	public Plant(double soilWater, SymbolDigraph growingReqGraph,
+	public Plant(double soilWater,
 			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
 		super();
 		this.soilWater = soilWater;
-		this.growingReqGraph = growingReqGraph;
 		this.wateringReqs = wateringReqs;
 		this.sunReqs = sunReqs;
 		this.size = size;
@@ -53,13 +49,6 @@ public abstract class Plant extends Item {
 	 */
 	public String getName() {
 		return name;
-	}
-
-	/**
-	 * @return the color
-	 */
-	public String getColor() {
-		return color;
 	}
 
 	/**

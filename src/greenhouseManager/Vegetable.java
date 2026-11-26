@@ -3,21 +3,25 @@ package greenhouseManager;
 import edu.princeton.cs.algs4.SymbolDigraph;
 
 /**
- * TODO
+ * A Plant classified as a vegetable.
+ * 
+ * @author Lydia
+ * 
  */
 public class Vegetable extends Plant {
+	
 	/**
 	 *
-	 * @param soilWater
+	 * @param soilWater - The amount of water in the soil of the plant.
 	 * @param growingReqGraph
 	 * @param wateringReqs
 	 * @param sunReqs
 	 * @param size
 	 * @param growthStage
 	 */
-	public Vegetable(double soilWater, SymbolDigraph growingReqGraph,
+	public Vegetable(double soilWater,
 			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
-		super(soilWater, growingReqGraph, wateringReqs, sunReqs, size, growthStage);
+		super(soilWater, wateringReqs, sunReqs, size, growthStage);
 		// TODO Auto-generated constructor stub
 	}
 

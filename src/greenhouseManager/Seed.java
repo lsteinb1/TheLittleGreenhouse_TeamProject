@@ -10,13 +10,14 @@ public class Seed extends Item {
 	private SymbolDigraph plantingReqGraph;
 	
 	/**
-	 * 
+	 * @param plant
+	 * @param plantingReqGraph
 	 */
-	public Seed() {
+	public Seed(Plant plant) {
 		super();
-		// TODO Auto-generated constructor stub
+		this.plant = plant;
 	}
-	
+
 	public static boolean canBePlanted(Plot plot) {
 		return false;
 		// TODO
