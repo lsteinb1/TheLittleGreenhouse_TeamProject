@@ -13,8 +13,8 @@ public class Seed extends Item {
 	 * @param plant
 	 * @param plantingReqGraph
 	 */
-	public Seed(Plant plant) {
-		super();
+	public Seed(String name, int sellPrice, Plant plant) {
+		super(name, sellPrice);
 		this.plant = plant;
 	}
 

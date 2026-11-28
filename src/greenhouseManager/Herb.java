@@ -16,9 +16,9 @@ public class Herb extends Plant {
 	 * @param size
 	 * @param growthStage
 	 */
-	public Herb(double soilWater, WateringReqs wateringReqs, SunReceived sunReqs,
+	public Herb(String name, int sellPrice, WateringReqs wateringReqs, SunReceived sunReqs,
 			Size size, GrowthStage growthStage) {
-		super(soilWater, wateringReqs, sunReqs, size, growthStage);
+		super(name, sellPrice, wateringReqs, sunReqs, size, growthStage);
 		// TODO Auto-generated constructor stub
 	}
 

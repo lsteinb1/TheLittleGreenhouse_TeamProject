@@ -14,6 +14,15 @@ public abstract class Item implements Comparable<Item> {
 	 */
 	int sellPrice;
 	
+	/**
+	 * @param name
+	 * @param sellPrice
+	 */
+	public Item(String name, int sellPrice) {
+		this.name = name;
+		this.sellPrice = sellPrice;
+	}
+
 	public static void sell() {
 		// TODO
 	}

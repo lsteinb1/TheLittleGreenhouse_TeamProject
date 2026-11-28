@@ -13,6 +13,7 @@ public class Plot {
 	private SunReceived sunPos;
 	private File sprite;
 	private Size size;
+	private double soilWater;
 	
 	/**
 	 * @param location
@@ -20,13 +21,14 @@ public class Plot {
 	 * @param isWatered
 	 * @param growthDays
 	 */
-	public Plot(int[] location, boolean isWatered, int growthDays, SunReceived sunPos, File sprite, Size size) {
+	public Plot(int[] location, int growthDays, SunReceived sunPos, File sprite, Size size) {
 		this.location = location;
-		this.isWatered = isWatered;
 		this.growthDays = growthDays;
 		this.sunPos = sunPos;
 		this.sprite = sprite;
 		this.size = size;
+		this.soilWater = 0.0;
+		this.isWatered = soilWater > 0.0;
 	}
 	
 	/**
@@ -41,14 +43,9 @@ public class Plot {
 	 * 
 	 */
 	public void water() {
-		// TODO
-	}
-	
-	/**
-	 * 
-	 */
-	public void grow() {
-		// TODO
+		if (soilWater < 1) {
+			soilWater += 0.25;
+		}
 	}
 	
 	/**
@@ -92,6 +89,7 @@ public class Plot {
 	 * @return the isWatered
 	 */
 	public boolean isWatered() {
+		isWatered = soilWater > 0.0;
 		return isWatered;
 	}
 
@@ -121,5 +119,12 @@ public class Plot {
 	 */
 	public Size getSize() {
 		return size;
+	}
+
+	/**
+	 * @return the soilWater
+	 */
+	public double getSoilWater() {
+		return soilWater;
 	}
 }

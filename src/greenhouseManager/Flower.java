@@ -16,9 +16,9 @@ public class Flower extends Plant {
 	 * @param size
 	 * @param growthStage
 	 */
-	public Flower(double soilWater, WateringReqs wateringReqs, SunReceived sunReqs,
+	public Flower(String name, int sellPrice, WateringReqs wateringReqs, SunReceived sunReqs,
 			Size size, GrowthStage growthStage) {
-		super(soilWater, wateringReqs, sunReqs, size, growthStage);
+		super(name, sellPrice, wateringReqs, sunReqs, size, growthStage);
 		// TODO Auto-generated constructor stub
 	}
 

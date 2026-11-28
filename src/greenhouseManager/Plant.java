@@ -6,12 +6,13 @@ import edu.princeton.cs.algs4.SymbolDigraph;
  * TODO
  */
 public abstract class Plant extends Item {
-	private double soilWater;
 	private SymbolDigraph growingReqGraph;
 	private WateringReqs wateringReqs;
 	private SunReceived sunReqs;
 	private Size size;
 	private GrowthStage growthStage;
+	private Seed seed;
+	private int count;
 	
 	/**
 	 * Initializes parameters for classes inheriting Plant.
@@ -23,10 +24,9 @@ public abstract class Plant extends Item {
 	 * @param sunReqs
 	 * @param size
 	 */
-	public Plant(double soilWater,
-			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
-		super();
-		this.soilWater = soilWater;
+	public Plant(String name, int sellPrice, WateringReqs wateringReqs,
+			SunReceived sunReqs, Size size, GrowthStage growthStage) {
+		super(name, sellPrice);
 		this.wateringReqs = wateringReqs;
 		this.sunReqs = sunReqs;
 		this.size = size;
@@ -56,13 +56,6 @@ public abstract class Plant extends Item {
 	 */
 	public int getSellPrice() {
 		return sellPrice;
-	}
-
-	/**
-	 * @return the soilWater
-	 */
-	public double getSoilWater() {
-		return soilWater;
 	}
 
 	/**
@@ -98,5 +91,33 @@ public abstract class Plant extends Item {
 	 */
 	public GrowthStage getGrowthStage() {
 		return growthStage;
+	}
+
+	/**
+	 * @return the seed
+	 */
+	public Seed getSeed() {
+		return seed;
+	}
+
+	/**
+	 * @param seed the seed to set
+	 */
+	public void setSeed(Seed seed) {
+		this.seed = seed;
+	}
+
+	/**
+	 * @return the count
+	 */
+	public int getCount() {
+		return count;
+	}
+
+	/**
+	 * @param count the count to set
+	 */
+	public void setCount(int count) {
+		this.count = count;
 	}
 }

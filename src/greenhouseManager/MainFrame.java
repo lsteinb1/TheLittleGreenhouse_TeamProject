@@ -5,21 +5,21 @@ import java.io.File;
 
 import javax.swing.JFrame;
 
-import edu.princeton.cs.algs4.Queue;
+import edu.princeton.cs.algs4.LinearProbingHashST;
 
 /**
  * TODO
  */
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
-	private static Greenhouse greenhouse = new Greenhouse(0, new Garden[3]);;
+	private static Greenhouse greenhouse = new Greenhouse(0, new LinearProbingHashST<String, Garden>());;
 	
 	/**
 	 * 
 	 */
 	public MainFrame() {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600); // placeholder size
+        setSize(1920, 1060); // prototype graphics size: 800, 600
         setLayout(new BorderLayout());
         
         GraphicsPanel graphicsPanel = new GraphicsPanel();
@@ -36,12 +36,30 @@ public class MainFrame extends JFrame {
 	public static void main(String[] args) {
 		new MainFrame().setVisible(true);
 		
-		Plot potPlot = new Plot(new int[] {145, 296}, false, 0, SunReceived.FULL_SUN, new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\potPlot.png"), Size.SMALL);
-		Plot largePlot = new Plot(new int[] {475, 320}, false, 0, SunReceived.FULL_SUN, new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\largePlot.png"), Size.LARGE);
-		Garden mainRoomGarden = new Garden(new Plot[3]);
-		mainRoomGarden.plots[0] = potPlot;
-		mainRoomGarden.plots[1] = largePlot;
-		greenhouse.gardens[0] = mainRoomGarden;
+		// Prototype garden
+		Plot potPlot = new Plot(new int[] {145, 296}, 0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\potPlot.png"), Size.SMALL);
+		Plot largePlot = new Plot(new int[] {475, 320},  0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\largePlot.png"), Size.LARGE);
+		Garden prototypeGarden = new Garden(new LinearProbingHashST<String, Plot>());
+		prototypeGarden.getPlots().put("TablePot", potPlot);
+		prototypeGarden.getPlots().put("LargePlot", largePlot);
+		greenhouse.getGardens().put("PrototypeGarden", prototypeGarden);
+		
+		Plot boxPlot1 = new Plot(new int[] {200, 250}, 0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot1.png"), Size.LARGE);
+		Plot boxPlot2 = new Plot(new int[] {550, 190}, 0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot2.png"), Size.LARGE);
+		Plot boxPlot3 = new Plot(new int[] {880, 140}, 0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE);
+		Plot boxPlot4 = new Plot(new int[] {1200, 100}, 0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE);
+		Garden boxGarden = new Garden(new LinearProbingHashST<String, Plot>());
+		boxGarden.getPlots().put("Plot1", boxPlot1);
+		boxGarden.getPlots().put("Plot2", boxPlot2);
+		boxGarden.getPlots().put("Plot3", boxPlot3);
+		boxGarden.getPlots().put("Plot4", boxPlot4);
+		greenhouse.getGardens().put("BoxGarden", boxGarden);
 	}
 
 }
