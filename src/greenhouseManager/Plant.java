@@ -3,7 +3,9 @@ package greenhouseManager;
 import edu.princeton.cs.algs4.SymbolDigraph;
 
 /**
- * TODO
+ * An item that can be watered, grown, and harvested.
+ * 
+ * @author Lydia
  */
 public abstract class Plant extends Item {
 	private SymbolDigraph growingReqGraph;

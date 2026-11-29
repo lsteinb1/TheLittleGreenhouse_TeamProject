@@ -3,7 +3,9 @@ package greenhouseManager;
 import edu.princeton.cs.algs4.SymbolDigraph;
 
 /**
- * TODO
+ * An item that can be planted and grows into a Plant.
+ * 
+ * @author Lydia
  */
 public class Seed extends Item {
 	private Plant plant;

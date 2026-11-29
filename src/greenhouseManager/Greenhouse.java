@@ -1,10 +1,11 @@
 package greenhouseManager;
 
 import edu.princeton.cs.algs4.LinearProbingHashST;
-import edu.princeton.cs.algs4.SymbolDigraph;
 
 /**
- * TODO
+ * Handles the current day, types of plants, and counts of plants, as well as holding Gardens.
+ * 
+ * @author Lydia
  */
 public class Greenhouse {
 	private int currentDay = 0;

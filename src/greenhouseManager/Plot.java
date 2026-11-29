@@ -3,7 +3,9 @@ package greenhouseManager;
 import java.io.File;
 
 /**
- * TODO
+ * A single plot of soil that can be used to grow one Plant.
+ * 
+ * @author Lydia
  */
 public class Plot {
 	private int[] location = new int[2];

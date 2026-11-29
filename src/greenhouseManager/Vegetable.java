@@ -13,7 +13,7 @@ public class Vegetable extends Plant {
 	// I feel like the growth stages could use fewer variables? But I'm not sure how
 	LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
 	GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
-			GrowthStage.SPROUT, GrowthStage.SMALL_PLANT, GrowthStage.PLANT, GrowthStage.FLOWERING, GrowthStage.PRODUCING};
+			GrowthStage.SPROUT, GrowthStage.SMALL_PLANT, GrowthStage.PLANT, GrowthStage.PRODUCING};
 	GrowthStage growthStage;
 	int growthStageNum;
 	/**

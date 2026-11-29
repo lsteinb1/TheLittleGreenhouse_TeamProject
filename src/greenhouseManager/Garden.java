@@ -2,6 +2,11 @@ package greenhouseManager;
 
 import edu.princeton.cs.algs4.LinearProbingHashST;
 
+/**
+ * A container for Plots.
+ * 
+ * @author Lydia
+ */
 public class Garden {
 	private LinearProbingHashST<String, Plot> plots;
 	private int plantCount;

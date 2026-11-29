@@ -1,9 +1,9 @@
 package greenhouseManager;
 
-import edu.princeton.cs.algs4.SymbolDigraph;
-
 /**
+ * A plant classified as an Herb.
  * 
+ * @author Lydia
  */
 public class Herb extends Plant {
 

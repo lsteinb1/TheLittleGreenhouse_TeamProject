@@ -8,19 +8,32 @@ import javax.swing.JFrame;
 import edu.princeton.cs.algs4.LinearProbingHashST;
 
 /**
- * TODO
+ * Initializes and adds all JPanels and objects to be used in the game.
+ * 
+ * @author Lydia
  */
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
 	private static Greenhouse greenhouse = new Greenhouse(0, new LinearProbingHashST<String, Garden>());;
 	
 	/**
-	 * 
+	 * Initializes the main JFrame.
 	 */
 	public MainFrame() {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1920, 1060); // prototype graphics size: 800, 600
+        setSize(1000, 700); // prototype graphics size: 800, 600. BoxGarden and Table screen sizes: 1920, 1080.
         setLayout(new BorderLayout());
+        this.setTitle("The Little Greenhouse");
+        setLocationRelativeTo(null);
+        
+        /*
+        SwingUtilities.invokeLater(() -> {
+            UserInterface game = new UserInterface();
+            this.add(game);
+
+            this.setVisible(true);
+        });
+        */
         
         GraphicsPanel graphicsPanel = new GraphicsPanel();
         this.add(graphicsPanel);
@@ -67,3 +80,6 @@ public class MainFrame extends JFrame {
 	}
 
 }
+
+
+

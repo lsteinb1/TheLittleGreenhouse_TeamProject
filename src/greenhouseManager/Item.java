@@ -1,7 +1,9 @@
 package greenhouseManager;
 
 /**
- * TODO
+ * An obtainable object in the game that can be kept in the Inventory.
+ * 
+ * @author Lydia
  */
 public abstract class Item implements Comparable<Item> {
 	/**

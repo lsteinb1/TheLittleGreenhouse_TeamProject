@@ -1,9 +1,9 @@
 package greenhouseManager;
 
-import edu.princeton.cs.algs4.SymbolDigraph;
-
 /**
+ * A plant classified as a Flower. Has a flowering growth stage that also serves as its harvestable growth stage.
  * 
+ * @author Lydia
  */
 public class Flower extends Plant {
 
@@ -19,7 +19,6 @@ public class Flower extends Plant {
 	public Flower(String name, int sellPrice, WateringReqs wateringReqs, SunReceived sunReqs,
 			Size size) {
 		super(name, sellPrice, wateringReqs, sunReqs, size);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
