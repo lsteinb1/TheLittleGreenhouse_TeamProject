@@ -25,12 +25,12 @@ public abstract class Plant extends Item {
 	 * @param size
 	 */
 	public Plant(String name, int sellPrice, WateringReqs wateringReqs,
-			SunReceived sunReqs, Size size, GrowthStage growthStage) {
+			SunReceived sunReqs, Size size) {
 		super(name, sellPrice);
 		this.wateringReqs = wateringReqs;
 		this.sunReqs = sunReqs;
 		this.size = size;
-		this.growthStage = growthStage;
+		this.growthStage = GrowthStage.UNPLANTED;
 	}
 
 	/**

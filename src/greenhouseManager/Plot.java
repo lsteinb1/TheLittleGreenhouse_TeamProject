@@ -17,9 +17,11 @@ public class Plot {
 	
 	/**
 	 * @param location
-	 * @param plant
-	 * @param isWatered
 	 * @param growthDays
+	 * @param sunPos
+	 * @param sprite
+	 * @param size
+	 * 
 	 */
 	public Plot(int[] location, int growthDays, SunReceived sunPos, File sprite, Size size) {
 		this.location = location;
@@ -89,7 +91,6 @@ public class Plot {
 	 * @return the isWatered
 	 */
 	public boolean isWatered() {
-		isWatered = soilWater > 0.0;
 		return isWatered;
 	}
 

@@ -20,7 +20,7 @@ public class Greenhouse {
 	public Greenhouse(int currentDay, LinearProbingHashST<String, Garden> gardens) {
 		this.currentDay = currentDay;
 		this.gardens = gardens;
-		plantTypes.put("Tomato", new Vegetable("Tomato", 20, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.MEDIUM, GrowthStage.SEED));
+		plantTypes.put("Tomato", new Vegetable("Tomato", 20, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.MEDIUM));
 		plantTypes.get("Tomato").setSeed(new Seed("Tomato", 10, Greenhouse.getPlantTypes().get("Tomato")));
 	}
 

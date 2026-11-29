@@ -46,6 +46,7 @@ public class MainFrame extends JFrame {
 		prototypeGarden.getPlots().put("LargePlot", largePlot);
 		greenhouse.getGardens().put("PrototypeGarden", prototypeGarden);
 		
+		// Box garden
 		Plot boxPlot1 = new Plot(new int[] {200, 250}, 0, SunReceived.FULL_SUN,
 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot1.png"), Size.LARGE);
 		Plot boxPlot2 = new Plot(new int[] {550, 190}, 0, SunReceived.FULL_SUN,
@@ -54,11 +55,14 @@ public class MainFrame extends JFrame {
 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE);
 		Plot boxPlot4 = new Plot(new int[] {1200, 100}, 0, SunReceived.FULL_SUN,
 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE);
+		Plot floorPot = new Plot(new int[] {-175, 465}, 0, SunReceived.FULL_SUN,
+				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\floorPotPlot.png"), Size.SMALL);
 		Garden boxGarden = new Garden(new LinearProbingHashST<String, Plot>());
 		boxGarden.getPlots().put("Plot1", boxPlot1);
 		boxGarden.getPlots().put("Plot2", boxPlot2);
 		boxGarden.getPlots().put("Plot3", boxPlot3);
 		boxGarden.getPlots().put("Plot4", boxPlot4);
+		boxGarden.getPlots().put("FloorPot", floorPot);
 		greenhouse.getGardens().put("BoxGarden", boxGarden);
 	}
 
