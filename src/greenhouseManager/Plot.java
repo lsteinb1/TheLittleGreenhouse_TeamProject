@@ -41,7 +41,7 @@ public class Plot {
 	 * @param seed
 	 */
 	public void plantSeed(Seed seed) {
-		plant = seed.getPlant();
+		plant = seed.getPlant().clone();
 	}
 	
 	/**

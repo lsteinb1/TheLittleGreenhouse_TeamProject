@@ -7,7 +7,7 @@ import edu.princeton.cs.algs4.SymbolDigraph;
  * 
  * @author Lydia
  */
-public abstract class Plant extends Item {
+public abstract class Plant extends Item implements Cloneable {
 	private SymbolDigraph growingReqGraph;
 	private WateringReqs wateringReqs;
 	private SunReceived sunReqs;
@@ -128,4 +128,7 @@ public abstract class Plant extends Item {
 	public void setGrowthStage(GrowthStage growthStage) {
 		this.growthStage = growthStage;
 	}
+
+	@Override
+	protected abstract Plant clone();
 }

@@ -81,7 +81,7 @@ public class GraphicsPanel extends JPanel {
     			
             	// on left click
             	if(e.getButton() == MouseEvent.BUTTON1) {
-            		// if the mouse is clicked within the bounds of the plot's location and a rectangle starting from it
+            		// if the mouse is left clicked within the bounds of the plot's location and a rectangle starting from it
         			if (plot1Bounds.contains(clicked)) {
         				plot1.water();
         				repaint();
@@ -101,38 +101,24 @@ public class GraphicsPanel extends JPanel {
             	}
             	else if (e.getButton() == MouseEvent.BUTTON3) { // on right click
             		if (plot1Bounds.contains(clicked)) {
-            			if(plot1.getPlant() == null) {
-        					plot1.plantSeed(currentSeed);
-        				}
-            			else if (!plot1.getPlant().isMature() && plot1.getSoilWater() >= 0.75 && plot1.getSunPos() == SunReceived.FULL_SUN){
-            				plot1.getPlant().advanceGrowth();
-            			}
-            			else if (plot1.getPlant().isMature()) {
-            				plot1.harvest(inventory, 1);
-            				plot1.getPlant().setGrowthStage(GrowthStage.PLANT);
-            				if (plot1.getPlant().getClass() == Produce.class) {
-            					((Produce) plot1.getPlant()).setGrowthStageNum(((Produce) plot1.getPlant()).getGrowthStageNum() - 1);
-            				}
-            				else if (plot1.getPlant().getClass() == Flower.class) {
-            					((Flower) plot1.getPlant()).setGrowthStageNum(((Flower) plot1.getPlant()).getGrowthStageNum() - 1);
-            				}
-            			}
+            			plantProgression(plot1, currentSeed);
         				repaint();
         			}
         			else if (plot2Bounds.contains(clicked)) {
-        				plot2.plantSeed(currentSeed);
+        				plantProgression(plot2, currentSeed);
         				repaint();
         			}
         			else if (plot3Bounds.contains(clicked)) {
-        				plot3.plantSeed(currentSeed);
+        				plantProgression(plot3, currentSeed);
         				repaint();
         			}
         			else if (plot4Bounds.contains(clicked)) {
-        				plot4.plantSeed(currentSeed);
+        				plantProgression(plot4, currentSeed);
         				repaint();
         			}
             	}
             }
+			
             public void mouseEntered(MouseEvent e){
                 
             }
@@ -223,19 +209,19 @@ public class GraphicsPanel extends JPanel {
     		if (plot2.getPlant() != null) {
     			String plot2PlantFilename = checkForGrowth(plot2);
     			if (plot2PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() + 280, plot2.getY() + 180, this);
+    				g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() - 40, plot2.getY() - 80, this);
     			}
     		}
     		if (plot3.getPlant() != null) {
     			String plot3PlantFilename = checkForGrowth(plot3);
     			if (plot3PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() + 280, plot3.getY() + 180, this);
+    				g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() - 40, plot3.getY() - 80, this);
     			}
     		}
     		if (plot4.getPlant() != null) {
     			String plot4PlantFilename = checkForGrowth(plot4);
     			if (plot4PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() + 280, plot4.getY() + 180, this);
+    				g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 40, plot4.getY() - 80, this);
     			}
     		}
     		
@@ -253,7 +239,7 @@ public class GraphicsPanel extends JPanel {
 	}
 	
 	/**
-	 * 
+	 * Checks which sprite is appropriate for a plant's growth stage and returns the filename.
 	 * @param plot
 	 */
 	private String checkForGrowth(Plot plot) {
@@ -296,6 +282,13 @@ public class GraphicsPanel extends JPanel {
 		}
 	}
 
+	/**
+	 * 
+	 * @param soilWater
+	 * @param screenFolder
+	 * @param plotName
+	 * @return
+	 */
 	private String waterSaturatedSprite(double soilWater, String screenFolder, String plotName) {
 		String filename;
 		if (soilWater > 0.0) {
@@ -320,6 +313,30 @@ public class GraphicsPanel extends JPanel {
 		}
 		
 		return filename;
+	}
+	
+	/**
+	 * 
+	 * @param plot
+	 * @param currentSeed
+	 */
+	private void plantProgression(Plot plot, Seed currentSeed) {
+		if(plot.getPlant() == null) {
+			plot.plantSeed(currentSeed);
+		}
+		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.75 && plot.getSunPos() == SunReceived.FULL_SUN){
+			plot.getPlant().advanceGrowth();
+		}
+		else if (plot.getPlant().isMature()) {
+			plot.harvest(inventory, 1);
+			plot.getPlant().setGrowthStage(GrowthStage.PLANT);
+			if (plot.getPlant().getClass() == Produce.class) {
+				((Produce) plot.getPlant()).setGrowthStageNum(((Produce) plot.getPlant()).getGrowthStageNum() - 1);
+			}
+			else if (plot.getPlant().getClass() == Flower.class) {
+				((Flower) plot.getPlant()).setGrowthStageNum(((Flower) plot.getPlant()).getGrowthStageNum() - 1);
+			}
+		}
 	}
 	
 	/**
@@ -418,6 +435,8 @@ private void initializeInventory() {
     plantIcons.put("Basil","/greenhouseManager/Resources/items/basil.png");
 
     plantIcons.put("Strawberry","/greenhouseManager/Resources/items/strawberry.png");
+    
+    plantIcons.put("Hydrangea", "/greenhouseManager/Resources/items/hydrangea.png");
     
     plantIcons.put("TomatoSeed", "/greenhouseManager/Resources/items/SeedPackets/tomatoSeedPacket.png");
 }

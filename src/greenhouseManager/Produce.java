@@ -9,12 +9,12 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
  * @author Lydia
  * 
  */
-public class Produce extends Plant {
+public class Produce extends Plant implements Cloneable {
 	// I feel like the growth stages could use fewer variables? But I'm not sure how
 	private LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
 	private GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
 			GrowthStage.SPROUT, GrowthStage.SMALL_PLANT, GrowthStage.PLANT, GrowthStage.PRODUCING};
-	int growthStageNum;
+	private int growthStageNum;
 	/**
 	 *
 	 * @param soilWater - The amount of water in the soil of the plant.
@@ -78,5 +78,10 @@ public class Produce extends Plant {
 	 */
 	public int getGrowthStageNum() {
 		return growthStageNum;
+	}
+	
+	@Override
+	protected Plant clone() {
+		return new Produce(name, sellPrice, this.getWateringReqs(), this.getSunReqs(), this.getSize());
 	}
 }

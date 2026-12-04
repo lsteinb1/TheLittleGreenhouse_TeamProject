@@ -7,7 +7,7 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
  * 
  * @author Lydia
  */
-public class Flower extends Plant {
+public class Flower extends Plant implements Cloneable {
 	private LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
 	private GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
 			GrowthStage.SPROUT, GrowthStage.SMALL_PLANT, GrowthStage.PLANT, GrowthStage.FLOWERING};
@@ -75,5 +75,10 @@ public class Flower extends Plant {
 	 */
 	public int getGrowthStageNum() {
 		return growthStageNum;
+	}
+	
+	@Override
+	protected Plant clone() {
+		return new Flower(name, sellPrice, this.getWateringReqs(), this.getSunReqs(), this.getSize());
 	}
 }
