@@ -1,0 +1,5 @@
+Basil,Hydrangea,2
+Tomato,Carrot,3
+Hydrangea,Mint,3
+Strawberry,Sunflower,2
+Mint,Blackberry,2

@@ -1,12 +1,18 @@
 package greenhouseManager;
 
+import edu.princeton.cs.algs4.LinearProbingHashST;
+
 /**
  * A plant classified as a Flower. Has a flowering growth stage that also serves as its harvestable growth stage.
  * 
  * @author Lydia
  */
 public class Flower extends Plant {
-
+	private LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
+	private GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
+			GrowthStage.SPROUT, GrowthStage.SMALL_PLANT, GrowthStage.PLANT, GrowthStage.FLOWERING};
+	private int growthStageNum;
+	
 	/**
 	 * 
 	 * @param soilWater
@@ -19,18 +25,55 @@ public class Flower extends Plant {
 	public Flower(String name, int sellPrice, WateringReqs wateringReqs, SunReceived sunReqs,
 			Size size) {
 		super(name, sellPrice, wateringReqs, sunReqs, size);
+		growthStageNum = 0;
+		
+		int i = 0;
+		for (GrowthStage stage : growthStages) {
+			growthPattern.put(i, stage);
+			i++;
+		}
 	}
 
 	@Override
 	public void advanceGrowth() {
-		// TODO Auto-generated method stub
-
+		if (growthStageNum < growthPattern.size() - 1) {
+			this.setGrowthStage(growthPattern.get(++growthStageNum));
+		}
+		else {
+			// do nothing
+		}
 	}
 
 	@Override
 	public boolean isMature() {
-		// TODO Auto-generated method stub
-		return false;
+		return this.getGrowthStage() == growthPattern.get(growthPattern.size() - 1); // if at last stage
 	}
 
+	/**
+	 * @return the growthStages
+	 */
+	public GrowthStage[] getGrowthStages() {
+		return growthStages;
+	}
+
+	/**
+	 * @return the growthPattern
+	 */
+	public LinearProbingHashST<Integer, GrowthStage> getGrowthPattern() {
+		return growthPattern;
+	}
+
+	/**
+	 * @param growthStageNum the growthStageNum to set
+	 */
+	public void setGrowthStageNum(int growthStageNum) {
+		this.growthStageNum = growthStageNum;
+	}
+
+	/**
+	 * @return the growthStageNum
+	 */
+	public int getGrowthStageNum() {
+		return growthStageNum;
+	}
 }

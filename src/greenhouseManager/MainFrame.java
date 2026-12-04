@@ -7,7 +7,13 @@ import java.io.File;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+import edu.princeton.cs.algs4.BreadthFirstDirectedPaths;
+import edu.princeton.cs.algs4.BreadthFirstPaths;
+import edu.princeton.cs.algs4.DijkstraSP;
+import edu.princeton.cs.algs4.DirectedEdge;
 import edu.princeton.cs.algs4.LinearProbingHashST;
+import edu.princeton.cs.algs4.SymbolDigraph;
+import edu.princeton.cs.algs4.Topological;
 
 /**
  * Initializes and adds all JPanels and objects to be used in the game.
@@ -16,6 +22,7 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
  */
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
+	private static MainFrame mainFrame;
 	private static Greenhouse greenhouse = new Greenhouse(0, new LinearProbingHashST<String, Garden>());
 	
 	private Dimension smallSize = new Dimension(1000, 700);
@@ -39,31 +46,16 @@ public class MainFrame extends JFrame {
         int height = this.getHeight();
         
         // Box garden
-     	
-        
         Plot boxPlot1 = new Plot(new int[] {width / 5, (int)(height * 0.36)}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot1.png"), Size.LARGE); // was (200, 250), then width / 5, height * 0.36
  		Plot boxPlot2 = new Plot(new int[] {(int)(width * 0.55), (int)(height * 0.27)}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot2.png"), Size.LARGE); // was (550, 190), then width * 0.55, height * 0.27
  		Plot boxPlot3 = new Plot(new int[] {(int)(width * 0.85), (int)(height * 0.2)}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE); // was (880, 140), then width * 0.85, height * 0.2
- 		Plot boxPlot4 = new Plot(new int[] {(int)(width * 1.1), height / 7}, 0, SunReceived.FULL_SUN,
+ 		Plot boxPlot4 = new Plot(new int[] {(int)(width * 1.13), height / 7}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE); // was (1200, 100), then width * 1.2, height / 7
- 		Plot floorPot = new Plot(new int[] {-175, 465}, 0, SunReceived.FULL_SUN,
+ 		Plot floorPot = new Plot(new int[] {-175, 420}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\floorPotPlot.png"), Size.SMALL); // was (-175, 465)
- 				
-        /*
-        Plot boxPlot1 = new Plot(new int[] {200, 250}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot1.png"), Size.LARGE); // was (200, 250), then width / 5, height * 0.36
- 		Plot boxPlot2 = new Plot(new int[] {550, 190}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot2.png"), Size.LARGE); // was (550, 190), then width * 0.55, height * 0.27
- 		Plot boxPlot3 = new Plot(new int[] {880, 140}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE); // was (880, 140), then width * 0.85, height * 0.2
- 		Plot boxPlot4 = new Plot(new int[] {1200, 100}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE); // was (1200, 100), then width * 1.2, height / 7
- 		Plot floorPot = new Plot(new int[] {-175, 465}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\floorPotPlot.png"), Size.SMALL); // was (-175, 465)
- 		*/
  		Garden boxGarden = new Garden(new LinearProbingHashST<String, Plot>());
  		boxGarden.getPlots().put("Plot1", boxPlot1);
  		boxGarden.getPlots().put("Plot2", boxPlot2);
@@ -71,6 +63,16 @@ public class MainFrame extends JFrame {
  		boxGarden.getPlots().put("Plot4", boxPlot4);
  		boxGarden.getPlots().put("FloorPot", floorPot);
  		greenhouse.getGardens().put("BoxGarden", boxGarden);
+ 		
+ 		EdgeWeightedSymbolDigraph seedUnlockDigraph = new EdgeWeightedSymbolDigraph("src\\greenhouseManager\\Resources\\SeedUnlockDigraph.txt", ",");
+ 		for (DirectedEdge edge : seedUnlockDigraph.digraph().edges()) {
+ 			System.out.println(edge + " " + seedUnlockDigraph.nameOf(edge.from()) + " -> " + seedUnlockDigraph.nameOf(edge.to()));
+ 		}
+ 		System.out.println();
+ 		Topological topo = new Topological(seedUnlockDigraph.digraph());
+		System.out.println(topo.order());
+		DijkstraSP paths = new DijkstraSP(seedUnlockDigraph.digraph(), 0);
+		System.out.println(paths.pathTo(4));
         
         GraphicsPanel graphicsPanel = new GraphicsPanel();
         this.add(graphicsPanel);
@@ -88,8 +90,15 @@ public class MainFrame extends JFrame {
 		return greenhouse;
 	}
 
+	/**
+	 * @return the mainFrame
+	 */
+	public static MainFrame getMainFrame() {
+		return mainFrame;
+	}
+
 	public static void main(String[] args) {
-		new MainFrame();
+		mainFrame = new MainFrame();
 		
 		/*
 		// Prototype garden
@@ -105,6 +114,3 @@ public class MainFrame extends JFrame {
 	}
 
 }
-
-
-

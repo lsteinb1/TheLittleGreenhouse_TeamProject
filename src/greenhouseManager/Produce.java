@@ -9,7 +9,7 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
  * @author Lydia
  * 
  */
-public class Vegetable extends Plant {
+public class Produce extends Plant {
 	// I feel like the growth stages could use fewer variables? But I'm not sure how
 	private LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
 	private GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
@@ -24,7 +24,7 @@ public class Vegetable extends Plant {
 	 * @param size
 	 * @param growthStage
 	 */
-	public Vegetable(String name, int sellPrice,
+	public Produce(String name, int sellPrice,
 			WateringReqs wateringReqs, SunReceived sunReqs, Size size) {
 		super(name, sellPrice, wateringReqs, sunReqs, size);
 		growthStageNum = 0;

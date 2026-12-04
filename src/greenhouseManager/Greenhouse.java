@@ -21,8 +21,16 @@ public class Greenhouse {
 	public Greenhouse(int currentDay, LinearProbingHashST<String, Garden> gardens) {
 		this.currentDay = currentDay;
 		this.gardens = gardens;
-		plantTypes.put("Tomato", new Vegetable("Tomato", 20, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.MEDIUM));
+		
+		// Instantiate all plants and their seeds
+		plantTypes.put("Tomato", new Produce("Tomato", 15, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.LARGE));
 		plantTypes.get("Tomato").setSeed(new Seed("Tomato", 10, Greenhouse.getPlantTypes().get("Tomato")));
+		plantTypes.put("Basil", new Produce("Basil", 10, WateringReqs.MED_WATER_NEED, SunReceived.FULL_SUN, Size.SMALL));
+		plantTypes.get("Basil").setSeed(new Seed("Basil", 8, Greenhouse.getPlantTypes().get("Basil")));
+		plantTypes.put("Strawberry", new Produce("Strawberry", 25, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.MEDIUM));
+		plantTypes.get("Strawberry").setSeed(new Seed("Strawberry", 20, Greenhouse.getPlantTypes().get("Strawberry")));
+		plantTypes.put("Hydrangea", new Flower("Hydrangea", 18, WateringReqs.MED_WATER_NEED, SunReceived.PARTIAL_SUN, Size.LARGE));
+		plantTypes.get("Hydrangea").setSeed(new Seed("Hydrangea", 15, Greenhouse.getPlantTypes().get("Hydrangea")));
 	}
 
 	/**
