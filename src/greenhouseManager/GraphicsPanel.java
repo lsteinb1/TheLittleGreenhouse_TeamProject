@@ -101,7 +101,18 @@ public class GraphicsPanel extends JPanel {
             	}
             	else if (e.getButton() == MouseEvent.BUTTON3) { // on right click
             		if (plot1Bounds.contains(clicked)) {
-        				plot1.plantSeed(currentSeed);
+            			if(plot1.getPlant() == null) {
+        					plot1.plantSeed(currentSeed);
+        				}
+            			else if (!plot1.getPlant().isMature()){
+            				plot1.getPlant().advanceGrowth();
+            			}
+            			else {
+            				plot1.harvest();
+            				inventory.put("Tomato", inventory.get("Tomato") + 1);
+            				plot1.getPlant().setGrowthStage(GrowthStage.PLANT);
+            				((Vegetable) plot1.getPlant()).setGrowthStageNum(((Vegetable) plot1.getPlant()).getGrowthStageNum() - 1);
+            			}
         				repaint();
         			}
         			else if (plot2Bounds.contains(clicked)) {
@@ -161,6 +172,8 @@ public class GraphicsPanel extends JPanel {
 	    super.paintComponent(g);
 	    Graphics2D g2 = (Graphics2D) g;
 	    graphics = g2;
+	    int width = this.getWidth();
+	    int height = this.getHeight();
 	    
 	    // Prefer quality over speed for this drawing
 	    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
@@ -174,41 +187,62 @@ public class GraphicsPanel extends JPanel {
 	    	Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
 	    	Plot floorPot = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("FloorPot");
 	    	
-	    	draw(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\background.png"), 0, 0);
-	    	draw(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\foreground.png"), 0, 0);
+	    	BufferedImage background = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\background.png"));
+	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
+	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\foreground.png"));
+	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	
 	    	String filenamePlot1 = waterSaturatedSprite(plot1.getSoilWater(), "BoxGardenScreen", "Plot1");
-    		draw(new File(filenamePlot1), plot1.getX(), plot1.getY());
+	    	BufferedImage plot1Img = imgFromFile(new File(filenamePlot1));
+    		g2.drawImage(plot1Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot1.getX(), plot1.getY(), this);
 	    	
     		String filenamePlot2 = waterSaturatedSprite(plot2.getSoilWater(), "BoxGardenScreen", "Plot2");
-    		draw(new File(filenamePlot2), plot2.getX(), plot2.getY());
+    		BufferedImage plot2Img = imgFromFile(new File(filenamePlot2));
+    		g2.drawImage(plot2Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot2.getX(), plot2.getY(), this);
 	    	
     		String filenamePlot3 = waterSaturatedSprite(plot3.getSoilWater(), "BoxGardenScreen", "Plot3");
-    		draw(new File(filenamePlot3), plot3.getX(), plot3.getY());
+    		BufferedImage plot3Img = imgFromFile(new File(filenamePlot3));
+    		g2.drawImage(plot3Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot3.getX(), plot3.getY(), this);
 	    	
     		String filenamePlot4 = waterSaturatedSprite(plot4.getSoilWater(), "BoxGardenScreen", "Plot4");
-    		draw(new File(filenamePlot4), plot4.getX(), plot4.getY());
+    		BufferedImage plot4Img = imgFromFile(new File(filenamePlot4));
+    		g2.drawImage(plot4Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot4.getX(), plot4.getY(), this);
     		
     		if (plot1.getPlant() != null) {
-    			draw(new File(checkForPlanting(plot1)), plot1.getX() + 300, plot1.getY() + 200);
+    			String plot1PlantFilename = checkForGrowth(plot1);
+    			if (plot1PlantFilename != null) {
+    				g2.drawImage(imgFromFile(new File(plot1PlantFilename)), plot1.getX() + 300, plot1.getY() + 200, this);
+    			}
     		}
     		if (plot2.getPlant() != null) {
-    			draw(new File(checkForPlanting(plot2)), plot2.getX() + 280, plot2.getY() + 180);
+    			String plot2PlantFilename = checkForGrowth(plot2);
+    			if (plot2.getPlant().getGrowthStage() == GrowthStage.UNPLANTED) {
+    				g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() + 280, plot2.getY() + 180, this);
+    			}
     		}
     		if (plot3.getPlant() != null) {
-    			draw(new File(checkForPlanting(plot3)), plot3.getX() + 280, plot3.getY() + 180);
+    			String plot3PlantFilename = checkForGrowth(plot3);
+    			if (plot3.getPlant().getGrowthStage() == GrowthStage.UNPLANTED) {
+    				g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() + 280, plot3.getY() + 180, this);
+    			}
     		}
     		if (plot4.getPlant() != null) {
-    			draw(new File(checkForPlanting(plot4)), plot4.getX() + 280, plot4.getY() + 180);
+    			String plot4PlantFilename = checkForGrowth(plot4);
+    			if (plot4.getPlant().getGrowthStage() == GrowthStage.UNPLANTED) {
+    				g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() + 280, plot4.getY() + 180, this);
+    			}
     		}
     		
-    		draw(floorPot.getSprite(), floorPot.getX(), floorPot.getY());
+    		
+    		g2.drawImage(imgFromFile(floorPot.getSprite()), floorPot.getX(), floorPot.getY(), this);
 	    	
 	    }
 	    // Table Screen
 	    else if (currentScene == 3) {
-	    	draw(new File("src\\greenhouseManager\\Resources\\TableScreen\\background.png"), 0, 0);
-	    	draw(new File("src\\greenhouseManager\\Resources\\TableScreen\\foreground.png"), 0, 0);
+	    	BufferedImage background = imgFromFile(new File("src\\greenhouseManager\\Resources\\TableScreen\\background.png"));
+	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
+	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\TableScreen\\foreground.png"));
+	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    }
 	}
 
@@ -216,6 +250,7 @@ public class GraphicsPanel extends JPanel {
 	 * 
 	 * @param plot
 	 */
+	/*
 	private String checkForPlanting(Plot plot) {
 		if (plot.getPlant() != null && (plot.getPlant().getGrowthStage() == GrowthStage.UNPLANTED)) {
 			String filename;
@@ -226,6 +261,48 @@ public class GraphicsPanel extends JPanel {
 					break;
 				default:
 					filename = "src\\greenhouseManager\\Resources\\PrototypeAssets\\seedMound.png";
+					break;
+			}
+			return filename;
+		}
+		else {
+			return null;
+		}
+	}
+	*/
+	
+	/**
+	 * 
+	 * @param plot
+	 */
+	private String checkForGrowth(Plot plot) {
+		if (plot.getPlant() != null) {
+			String filename;
+			switch(plot.getPlant().getGrowthStage()) {
+				case GrowthStage.UNPLANTED:
+					filename = "src\\greenhouseManager\\Resources\\PrototypeAssets\\seedMound.png";
+					plot.getPlant().advanceGrowth();
+					break;
+				case GrowthStage.SEED:
+					filename = "src\\greenhouseManager\\Resources\\PrototypeAssets\\seedMound.png";
+					break;
+				case GrowthStage.SEEDLING:
+					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\seedling.png";
+					break;
+				case GrowthStage.SPROUT:
+					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\sprout.png";
+					break;
+				case GrowthStage.SMALL_PLANT:
+					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\smallPlant.png";
+					break;
+				case GrowthStage.PLANT:
+					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\plant.png";
+					break;
+				case GrowthStage.PRODUCING:
+					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\producing.png";
+					break;
+				default:
+					filename = null;
 					break;
 			}
 			return filename;
@@ -262,21 +339,19 @@ public class GraphicsPanel extends JPanel {
 	}
 	
 	/**
-	 * Draws a BufferedImage from a File.
+	 * Returns a BufferedImage from a File.
 	 * 
 	 * @param file
 	 * @param x
 	 * @param y
 	 * @return
 	 */
-	public BufferedImage draw(File file, int x, int y) {
+	public BufferedImage imgFromFile(File file) {
 		BufferedImage img = null;
 	    try {
 	        img = ImageIO.read(file);
 	    	} catch (IOException e) {
 	    }
-	    
-	    graphics.drawImage(img, null, x, y);
 	    
 	    return img;
 	}

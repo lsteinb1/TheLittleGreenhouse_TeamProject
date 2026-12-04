@@ -12,7 +12,7 @@ public abstract class Plant extends Item {
 	private WateringReqs wateringReqs;
 	private SunReceived sunReqs;
 	private Size size;
-	private GrowthStage growthStage;
+	private GrowthStage growthStage = GrowthStage.UNPLANTED;
 	private Seed seed;
 	private int count;
 	
@@ -32,7 +32,6 @@ public abstract class Plant extends Item {
 		this.wateringReqs = wateringReqs;
 		this.sunReqs = sunReqs;
 		this.size = size;
-		this.growthStage = GrowthStage.UNPLANTED;
 	}
 
 	/**
@@ -121,5 +120,12 @@ public abstract class Plant extends Item {
 	 */
 	public void setCount(int count) {
 		this.count = count;
+	}
+
+	/**
+	 * @param growthStage the growthStage to set
+	 */
+	public void setGrowthStage(GrowthStage growthStage) {
+		this.growthStage = growthStage;
 	}
 }

@@ -11,10 +11,9 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
  */
 public class Vegetable extends Plant {
 	// I feel like the growth stages could use fewer variables? But I'm not sure how
-	LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
-	GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
+	private LinearProbingHashST<Integer, GrowthStage> growthPattern = new LinearProbingHashST<>();
+	private GrowthStage[] growthStages = {GrowthStage.UNPLANTED, GrowthStage.SEED, GrowthStage.SEEDLING,
 			GrowthStage.SPROUT, GrowthStage.SMALL_PLANT, GrowthStage.PLANT, GrowthStage.PRODUCING};
-	GrowthStage growthStage;
 	int growthStageNum;
 	/**
 	 *
@@ -28,22 +27,56 @@ public class Vegetable extends Plant {
 	public Vegetable(String name, int sellPrice,
 			WateringReqs wateringReqs, SunReceived sunReqs, Size size) {
 		super(name, sellPrice, wateringReqs, sunReqs, size);
-		growthStage = GrowthStage.UNPLANTED;
 		growthStageNum = 0;
 		
 		int i = 0;
 		for (GrowthStage stage : growthStages) {
 			growthPattern.put(i, stage);
+			i++;
 		}
 	}
 
 	@Override
 	public void advanceGrowth() {
-		growthStage = growthPattern.get(growthStageNum++);
+		if (growthStageNum < growthPattern.size() - 1) {
+			this.setGrowthStage(growthPattern.get(++growthStageNum));
+		}
+		else {
+			// do nothing
+		}
+		
 	}
 
 	@Override
 	public boolean isMature() {
-		return growthStage == growthPattern.get(growthPattern.size() - 1); // if at last stage
+		return this.getGrowthStage() == growthPattern.get(growthPattern.size() - 1); // if at last stage
+	}
+
+	/**
+	 * @return the growthStages
+	 */
+	public GrowthStage[] getGrowthStages() {
+		return growthStages;
+	}
+
+	/**
+	 * @return the growthPattern
+	 */
+	public LinearProbingHashST<Integer, GrowthStage> getGrowthPattern() {
+		return growthPattern;
+	}
+
+	/**
+	 * @param growthStageNum the growthStageNum to set
+	 */
+	public void setGrowthStageNum(int growthStageNum) {
+		this.growthStageNum = growthStageNum;
+	}
+
+	/**
+	 * @return the growthStageNum
+	 */
+	public int getGrowthStageNum() {
+		return growthStageNum;
 	}
 }
