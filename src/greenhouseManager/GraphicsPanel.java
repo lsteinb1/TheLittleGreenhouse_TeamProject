@@ -48,6 +48,16 @@ public class GraphicsPanel extends JPanel {
 	private Graphics2D graphics; // for use with draw() method, for drawing an image from a file
 	//private String[] screens = {"BoxGardenScreen", "TableScreen"};
 	//private String currentScreen = "BoxGardenScreen";
+	private Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
+	private Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
+	private Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
+	private Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
+	
+	// bounds/hitboxes for each plot, fitted to the plot
+	private Rectangle plot1Bounds = new Rectangle(plot1.getX() + 120, plot1.getY() + 120, 400, 300);
+	private Rectangle plot2Bounds = new Rectangle(plot2.getX() + 180, plot2.getY() + 120, 320, 300);
+	private Rectangle plot3Bounds = new Rectangle(plot3.getX() + 200, plot3.getY() + 120, 290, 280);
+	private Rectangle plot4Bounds = new Rectangle(plot4.getX() + 200, plot4.getY() + 140, 290, 220);
 	
 	public GraphicsPanel() {
 		setLayout(new BorderLayout(5, 5));
@@ -64,17 +74,6 @@ public class GraphicsPanel extends JPanel {
 		this.addMouseListener(new MouseListener() {
 	        @Override
             public void mouseClicked(MouseEvent e){
-	        	Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
-		    	Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
-		    	Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
-		    	Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
-		    	
-		    	// bounds/hitboxes for each plot, fitted to the plot
-		    	Rectangle plot1Bounds = new Rectangle(plot1.getX() + 120, plot1.getY() + 120, 400, 300);
-				Rectangle plot2Bounds = new Rectangle(plot2.getX() + 180, plot2.getY() + 120, 320, 350);
-				Rectangle plot3Bounds = new Rectangle(plot3.getX() + 200, plot3.getY() + 120, 300, 280);
-				Rectangle plot4Bounds = new Rectangle(plot4.getX() + 200, plot4.getY() + 140, 300, 220);
-				
 				Seed currentSeed = Greenhouse.getPlantTypes().get("Sunflower").getSeed();
 				
             	Point clicked = e.getPoint();
@@ -171,10 +170,10 @@ public class GraphicsPanel extends JPanel {
 	    
 	    // Box Garden Screen
 	    if (currentScene == 1) {
-	    	Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
-	    	Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
-	    	Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
-	    	Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
+	    	//Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
+	    	//Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
+	    	//Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
+	    	//Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
 	    	Plot floorPot = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("FloorPot");
 	    	
 	    	//plot1.setLocation(new int[] {MainFrame.getMainFrame().getWidth() / 5, (int)(MainFrame.getMainFrame().getHeight() * 0.36)});
@@ -199,6 +198,14 @@ public class GraphicsPanel extends JPanel {
     		String filenamePlot4 = waterSaturatedSprite(plot4.getSoilWater(), "BoxGardenScreen", "Plot4");
     		BufferedImage plot4Img = imgFromFile(new File(filenamePlot4));
     		g2.drawImage(plot4Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot4.getX(), plot4.getY(), this);
+    		
+    		/*
+    		// for showing hitboxes
+    		g2.drawRect(plot1Bounds.x, plot1Bounds.y, plot1Bounds.width, plot1Bounds.height);
+			g2.drawRect(plot2Bounds.x, plot2Bounds.y, plot2Bounds.width, plot2Bounds.height);
+			g2.drawRect(plot3Bounds.x, plot3Bounds.y, plot3Bounds.width, plot3Bounds.height);
+			g2.drawRect(plot4Bounds.x, plot4Bounds.y, plot4Bounds.width, plot4Bounds.height);
+			*/
     		
     		if (plot1.getPlant() != null) {
     			String plot1PlantFilename = checkForGrowth(plot1);

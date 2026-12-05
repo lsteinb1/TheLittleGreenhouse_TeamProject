@@ -62,14 +62,16 @@ public class MainFrame extends JFrame {
  		greenhouse.getGardens().put("BoxGarden", boxGarden);
  		
  		EdgeWeightedSymbolDigraph seedUnlockDigraph = new EdgeWeightedSymbolDigraph("src\\greenhouseManager\\Resources\\SeedUnlockDigraph.txt", ",");
+ 		Topological topo = new Topological(seedUnlockDigraph.digraph());
+ 		DijkstraSP paths = new DijkstraSP(seedUnlockDigraph.digraph(), 0);
+ 		/*
  		for (DirectedEdge edge : seedUnlockDigraph.digraph().edges()) {
  			System.out.println(edge + " " + seedUnlockDigraph.nameOf(edge.from()) + " -> " + seedUnlockDigraph.nameOf(edge.to()));
  		}
  		System.out.println();
- 		Topological topo = new Topological(seedUnlockDigraph.digraph());
 		System.out.println(topo.order());
-		DijkstraSP paths = new DijkstraSP(seedUnlockDigraph.digraph(), 0);
 		System.out.println(paths.pathTo(4));
+		*/
         
         GraphicsPanel graphicsPanel = new GraphicsPanel();
         this.add(graphicsPanel);

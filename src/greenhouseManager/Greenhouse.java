@@ -23,7 +23,7 @@ public class Greenhouse {
 		this.gardens = gardens;
 		
 		// Instantiate all plants and their seeds
-		plantTypes.put("Tomato", new Produce("Tomato", 15, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.LARGE));
+		plantTypes.put("Tomato", new Produce("Tomato", 15, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.MEDIUM));
 		plantTypes.get("Tomato").setSeed(new Seed("Tomato", 10, Greenhouse.getPlantTypes().get("Tomato")));
 		plantTypes.put("Basil", new Produce("Basil", 10, WateringReqs.MED_WATER_NEED, SunReceived.FULL_SUN, Size.SMALL));
 		plantTypes.get("Basil").setSeed(new Seed("Basil", 8, Greenhouse.getPlantTypes().get("Basil")));
