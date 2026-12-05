@@ -131,4 +131,29 @@ public abstract class Plant extends Item implements Cloneable {
 
 	@Override
 	protected abstract Plant clone();
+
+	/**
+	 * Checks if the two Plants are instances of the same Plant
+	 * 
+	 * @param plant
+	 * @return
+	 */
+	public boolean equals(Plant plant) {
+		if (this.getClass() == plant.getClass()) {
+			if(this.getName() == plant.getName()) {
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
+		else {
+			return false;
+		}
+	}
+
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
 }

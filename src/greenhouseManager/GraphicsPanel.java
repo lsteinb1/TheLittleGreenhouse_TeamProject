@@ -75,7 +75,7 @@ public class GraphicsPanel extends JPanel {
 				Rectangle plot3Bounds = new Rectangle(plot3.getX() + 200, plot3.getY() + 120, 300, 280);
 				Rectangle plot4Bounds = new Rectangle(plot4.getX() + 200, plot4.getY() + 140, 300, 220);
 				
-				Seed currentSeed = Greenhouse.getPlantTypes().get("Hydrangea").getSeed();
+				Seed currentSeed = Greenhouse.getPlantTypes().get("Sunflower").getSeed();
 				
             	Point clicked = e.getPoint();
     			
@@ -203,25 +203,45 @@ public class GraphicsPanel extends JPanel {
     		if (plot1.getPlant() != null) {
     			String plot1PlantFilename = checkForGrowth(plot1);
     			if (plot1PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot1PlantFilename)), plot1.getX() - 40, plot1.getY() - 80, this);
+    				if (plot1.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
+    					g2.drawImage(imgFromFile(new File(plot1PlantFilename)), plot1.getX() - 20, plot1.getY() - 250, this);
+    				}
+    				else {
+    					g2.drawImage(imgFromFile(new File(plot1PlantFilename)), plot1.getX() - 40, plot1.getY() - 80, this);
+    				}
     			}
     		}
     		if (plot2.getPlant() != null) {
     			String plot2PlantFilename = checkForGrowth(plot2);
     			if (plot2PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() - 40, plot2.getY() - 80, this);
+    				if (plot2.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
+    					g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() - 20, plot2.getY() - 260, this);
+    				}
+    				else {
+    					g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() - 40, plot2.getY() - 80, this);
+    				}
     			}
     		}
     		if (plot3.getPlant() != null) {
     			String plot3PlantFilename = checkForGrowth(plot3);
     			if (plot3PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() - 40, plot3.getY() - 80, this);
+    				if (plot3.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
+    					g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() - 20, plot3.getY() - 270, this);
+    				}
+    				else {
+    					g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() - 40, plot3.getY() - 80, this);
+    				}
     			}
     		}
     		if (plot4.getPlant() != null) {
     			String plot4PlantFilename = checkForGrowth(plot4);
     			if (plot4PlantFilename != null) {
-    				g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 40, plot4.getY() - 80, this);
+    				if (plot4.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
+    					g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 20, plot4.getY() - 280, this);
+    				}
+    				else {
+    					g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 40, plot4.getY() - 80, this);
+    				}
     			}
     		}
     		
@@ -247,14 +267,14 @@ public class GraphicsPanel extends JPanel {
 			String filename;
 			switch(plot.getPlant().getGrowthStage()) {
 				case GrowthStage.UNPLANTED:
-					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\seedMound.png";
+					filename = "src\\greenhouseManager\\Resources\\Plants\\" + plot.getPlant().getName() + "\\seedMound.png";
 					plot.getPlant().advanceGrowth();
 					break;
 				case GrowthStage.SEED:
-					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\seedMound.png";
+					filename = "src\\greenhouseManager\\Resources\\Plants\\" + plot.getPlant().getName() + "\\seedMound.png";
 					break;
 				case GrowthStage.SEEDLING:
-					filename = "src\\greenhouseManager\\Resources\\Plants\\Tomato\\seedling.png";
+					filename = "src\\greenhouseManager\\Resources\\Plants\\" + plot.getPlant().getName() + "\\seedling.png";
 					break;
 				case GrowthStage.SPROUT:
 					filename = "src\\greenhouseManager\\Resources\\Plants\\" + plot.getPlant().getName() + "\\sprout.png";
@@ -324,7 +344,7 @@ public class GraphicsPanel extends JPanel {
 		if(plot.getPlant() == null) {
 			plot.plantSeed(currentSeed);
 		}
-		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.75 && plot.getSunPos() == SunReceived.FULL_SUN){
+		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.25 && plot.getSunPos() == SunReceived.FULL_SUN){
 			plot.getPlant().advanceGrowth();
 		}
 		else if (plot.getPlant().isMature()) {
@@ -425,18 +445,23 @@ private void initializeInventory() {
     inventory.put("Strawberry", 1);
     inventory.put("TomatoSeed", 3);
     inventory.put("Hydrangea", 0);
+    inventory.put("Blackberry", 0);
+    inventory.put("Carrot", 0);
+    inventory.put("Mint", 0);
+    inventory.put("Sunflower", 0);
 
     plantPrices.put("Tomato", 15);
     plantPrices.put("Basil", 10);
     plantPrices.put("Strawberry", 25);
 
     plantIcons.put("Tomato","/greenhouseManager/Resources/items/tomato.png");
-
     plantIcons.put("Basil","/greenhouseManager/Resources/items/basil.png");
-
     plantIcons.put("Strawberry","/greenhouseManager/Resources/items/strawberry.png");
-    
     plantIcons.put("Hydrangea", "/greenhouseManager/Resources/items/hydrangea.png");
+    plantIcons.put("Blackberry", "/greenhouseManager/Resources/items/blackberry.png");
+    plantIcons.put("Carrot", "/greenhouseManager/Resources/items/carrot.png");
+    plantIcons.put("Mint", "/greenhouseManager/Resources/items/mint.png");
+    plantIcons.put("Sunflower", "/greenhouseManager/Resources/items/sunflower.png");
     
     plantIcons.put("TomatoSeed", "/greenhouseManager/Resources/items/SeedPackets/tomatoSeedPacket.png");
 }

@@ -31,6 +31,14 @@ public class Greenhouse {
 		plantTypes.get("Strawberry").setSeed(new Seed("Strawberry", 20, Greenhouse.getPlantTypes().get("Strawberry")));
 		plantTypes.put("Hydrangea", new Flower("Hydrangea", 18, WateringReqs.MED_WATER_NEED, SunReceived.PARTIAL_SUN, Size.LARGE));
 		plantTypes.get("Hydrangea").setSeed(new Seed("Hydrangea", 15, Greenhouse.getPlantTypes().get("Hydrangea")));
+		plantTypes.put("Blackberry", new Produce("Blackberry", 25, WateringReqs.MED_WATER_NEED, SunReceived.PARTIAL_SUN, Size.MEDIUM));
+		plantTypes.get("Blackberry").setSeed(new Seed("Blackberry", 20, Greenhouse.getPlantTypes().get("Blackberry")));
+		plantTypes.put("Carrot", new Produce("Carrot", 13, WateringReqs.MED_WATER_NEED, SunReceived.PARTIAL_SUN, Size.SMALL));
+		plantTypes.get("Carrot").setSeed(new Seed("Carrot", 8, Greenhouse.getPlantTypes().get("Carrot")));
+		plantTypes.put("Mint", new Produce("Mint", 10, WateringReqs.MED_WATER_NEED, SunReceived.PARTIAL_SUN, Size.SMALL));
+		plantTypes.get("Mint").setSeed(new Seed("Mint", 8, Greenhouse.getPlantTypes().get("Mint")));
+		plantTypes.put("Sunflower", new Flower("Sunflower", 20, WateringReqs.MED_WATER_NEED, SunReceived.FULL_SUN, Size.LARGE));
+		plantTypes.get("Sunflower").setSeed(new Seed("Sunflower", 18, Greenhouse.getPlantTypes().get("Sunflower")));
 	}
 
 	/**
