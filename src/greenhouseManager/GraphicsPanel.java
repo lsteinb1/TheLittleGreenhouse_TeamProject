@@ -46,18 +46,20 @@ public class GraphicsPanel extends JPanel {
 
 	protected MouseEvent mouseEvent;
 	private Graphics2D graphics; // for use with draw() method, for drawing an image from a file
-	//private String[] screens = {"BoxGardenScreen", "TableScreen"};
-	//private String currentScreen = "BoxGardenScreen";
+	
+	// plots in Box Garden room
 	private Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
 	private Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
 	private Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
 	private Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
+	private Plot floorPot = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("FloorPot");
 	
-	// bounds/hitboxes for each plot, fitted to the plot
+	// bounds/hitboxes for each of the four plots, fitted to the plot
 	private Rectangle plot1Bounds = new Rectangle(plot1.getX() + 120, plot1.getY() + 120, 400, 300);
 	private Rectangle plot2Bounds = new Rectangle(plot2.getX() + 180, plot2.getY() + 120, 320, 300);
 	private Rectangle plot3Bounds = new Rectangle(plot3.getX() + 200, plot3.getY() + 120, 290, 280);
 	private Rectangle plot4Bounds = new Rectangle(plot4.getX() + 200, plot4.getY() + 140, 290, 220);
+	private Rectangle potPlotBounds = new Rectangle(floorPot.getX() + 210, floorPot.getY() + 200, 200, 50);
 	
 	public GraphicsPanel() {
 		setLayout(new BorderLayout(5, 5));
@@ -97,6 +99,10 @@ public class GraphicsPanel extends JPanel {
         				plot4.water();
         				repaint();
         			}
+        			else if (potPlotBounds.contains(clicked)) {
+        				floorPot.water();
+        				repaint();
+        			}
             	}
             	else if (e.getButton() == MouseEvent.BUTTON3) { // on right click
             		if (plot1Bounds.contains(clicked)) {
@@ -113,6 +119,10 @@ public class GraphicsPanel extends JPanel {
         			}
         			else if (plot4Bounds.contains(clicked)) {
         				plantProgression(plot4, currentSeed);
+        				repaint();
+        			}
+        			else if (potPlotBounds.contains(clicked)) {
+        				plantProgression(floorPot, currentSeed);
         				repaint();
         			}
             	}
@@ -174,7 +184,6 @@ public class GraphicsPanel extends JPanel {
 	    	//Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
 	    	//Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
 	    	//Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
-	    	Plot floorPot = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("FloorPot");
 	    	
 	    	//plot1.setLocation(new int[] {MainFrame.getMainFrame().getWidth() / 5, (int)(MainFrame.getMainFrame().getHeight() * 0.36)});
 	    	
@@ -199,12 +208,17 @@ public class GraphicsPanel extends JPanel {
     		BufferedImage plot4Img = imgFromFile(new File(filenamePlot4));
     		g2.drawImage(plot4Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot4.getX(), plot4.getY(), this);
     		
+    		String filenamePotPlot = waterSaturatedSprite(floorPot.getSoilWater(), "BoxGardenScreen", "potPlot");
+    		BufferedImage potPlotImg = imgFromFile(new File(filenamePotPlot));
+    		g2.drawImage(potPlotImg.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), floorPot.getX(), floorPot.getY(), this);
+    		
     		/*
     		// for showing hitboxes
     		g2.drawRect(plot1Bounds.x, plot1Bounds.y, plot1Bounds.width, plot1Bounds.height);
 			g2.drawRect(plot2Bounds.x, plot2Bounds.y, plot2Bounds.width, plot2Bounds.height);
 			g2.drawRect(plot3Bounds.x, plot3Bounds.y, plot3Bounds.width, plot3Bounds.height);
 			g2.drawRect(plot4Bounds.x, plot4Bounds.y, plot4Bounds.width, plot4Bounds.height);
+			g2.drawRect(potPlotBounds.x, potPlotBounds.y, potPlotBounds.width, potPlotBounds.height);
 			*/
     		
     		if (plot1.getPlant() != null) {
@@ -248,6 +262,17 @@ public class GraphicsPanel extends JPanel {
     				}
     				else {
     					g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 40, plot4.getY() - 80, this);
+    				}
+    			}
+    		}
+    		if (floorPot.getPlant() != null) {
+    			String potPlotPlantFilename = checkForGrowth(floorPot);
+    			if (potPlotPlantFilename != null) {
+    				if (floorPot.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
+    					g2.drawImage(imgFromFile(new File(potPlotPlantFilename)), floorPot.getX() - 25, floorPot.getY() - 290, this);
+    				}
+    				else {
+    					g2.drawImage(imgFromFile(new File(potPlotPlantFilename)), floorPot.getX() + 100, floorPot.getY() - 80, this);
     				}
     			}
     		}
@@ -351,7 +376,7 @@ public class GraphicsPanel extends JPanel {
 		if(plot.getPlant() == null) {
 			plot.plantSeed(currentSeed);
 		}
-		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.25 && plot.getSunPos() == SunReceived.FULL_SUN){
+		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.25 && plot.getSunPos() == plot.getPlant().getSunReqs()){
 			plot.getPlant().advanceGrowth();
 		}
 		else if (plot.getPlant().isMature()) {

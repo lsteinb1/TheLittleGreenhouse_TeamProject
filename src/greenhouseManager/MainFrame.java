@@ -51,7 +51,7 @@ public class MainFrame extends JFrame {
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE); // was (880, 140), then width * 0.85, height * 0.2
  		Plot boxPlot4 = new Plot(new int[] {(int)(width * 1.13), height / 7}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE); // was (1200, 100), then width * 1.2, height / 7
- 		Plot floorPot = new Plot(new int[] {-175, 420}, 0, SunReceived.FULL_SUN,
+ 		Plot floorPot = new Plot(new int[] {-155, 435}, 0, SunReceived.FULL_SUN,
  				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\floorPotPlot.png"), Size.SMALL); // was (-175, 465)
  		Garden boxGarden = new Garden(new LinearProbingHashST<String, Plot>());
  		boxGarden.getPlots().put("Plot1", boxPlot1);
