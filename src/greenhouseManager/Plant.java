@@ -15,6 +15,8 @@ public abstract class Plant extends Item implements Cloneable {
 	private GrowthStage growthStage = GrowthStage.UNPLANTED;
 	private Seed seed;
 	private int count;
+	private int dayPlanted;
+	private Plot plot;
 	
 	/**
 	 * Initializes parameters for classes inheriting Plant.
@@ -35,13 +37,13 @@ public abstract class Plant extends Item implements Cloneable {
 	}
 
 	/**
-	 * TODO
+	 * Advances the growth stage of the plant.
 	 */
 	public abstract void advanceGrowth();
 	
 	/**
-	 * TODO
-	 * @return
+	 * Returns whether the plant is mature and ready for harvesting.
+	 * @return isMature
 	 */
 	public abstract boolean isMature();
 
@@ -49,14 +51,14 @@ public abstract class Plant extends Item implements Cloneable {
 	 * @return the name
 	 */
 	public String getName() {
-		return name;
+		return super.getName();
 	}
 
 	/**
 	 * @return the sellPrice
 	 */
 	public int getSellPrice() {
-		return sellPrice;
+		return super.getSellPrice();
 	}
 
 	/**
@@ -67,10 +69,35 @@ public abstract class Plant extends Item implements Cloneable {
 	}
 
 	/**
-	 * @return the wateringReqs
+	 * Returns the plant's watering requirements.
+	 * @return the wateringReqs enum value
 	 */
 	public WateringReqs getWateringReqs() {
 		return wateringReqs;
+	}
+	
+	/**
+	 * @return the required amount of soil water for the plant to grow
+	 */
+	public double getSoilWaterReq() {
+		double soilWaterReq;
+		
+		switch(wateringReqs) {
+			case WateringReqs.HIGH_WATER_NEED:
+				soilWaterReq = 0.75;
+				break;
+			case WateringReqs.MED_WATER_NEED:
+				soilWaterReq = 0.50;
+				break;
+			case WateringReqs.LOW_WATER_NEED:
+				soilWaterReq = 0.25;
+				break;
+			default:
+				soilWaterReq = 0.25;
+				break;
+		}
+		
+		return soilWaterReq;
 	}
 
 	/**
@@ -155,5 +182,33 @@ public abstract class Plant extends Item implements Cloneable {
 	@Override
 	public int hashCode() {
 		return super.hashCode();
+	}
+
+	/**
+	 * @return the dayPlanted
+	 */
+	public int getDayPlanted() {
+		return dayPlanted;
+	}
+
+	/**
+	 * @param dayPlanted the dayPlanted to set
+	 */
+	public void setDayPlanted(int dayPlanted) {
+		this.dayPlanted = dayPlanted;
+	}
+
+	/**
+	 * @return the plot
+	 */
+	public Plot getPlot() {
+		return plot;
+	}
+
+	/**
+	 * @param plot the plot to set
+	 */
+	public void setPlot(Plot plot) {
+		this.plot = plot;
 	}
 }

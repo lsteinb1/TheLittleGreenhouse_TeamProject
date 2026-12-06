@@ -9,12 +9,12 @@ public abstract class Item implements Comparable<Item> {
 	/**
 	 * The name of the item.
 	 */
-	String name;
+	private String name;
 	/**
 	/**
 	 * The sell price of the item, in gold.
 	 */
-	int sellPrice;
+	private int sellPrice;
 	
 	/**
 	 * @param name
@@ -33,5 +33,19 @@ public abstract class Item implements Comparable<Item> {
 	public int compareTo(Item o) {
 		// TODO Auto-generated method stub
 		return 0;
+	}
+
+	/**
+	 * @return the name
+	 */
+	public String getName() {
+		return name;
+	}
+
+	/**
+	 * @return the sellPrice
+	 */
+	public int getSellPrice() {
+		return sellPrice;
 	}
 }

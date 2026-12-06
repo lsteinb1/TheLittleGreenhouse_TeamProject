@@ -12,11 +12,11 @@ public class Plot {
 	private int[] location = new int[2];
 	private Plant plant;
 	private boolean isWatered;
-	private int growthDays;
 	private SunReceived sunPos;
 	private File sprite;
 	private Size size;
 	private double soilWater;
+	private Garden garden;
 	
 	/**
 	 * @param location
@@ -26,14 +26,14 @@ public class Plot {
 	 * @param size
 	 * 
 	 */
-	public Plot(int[] location, int growthDays, SunReceived sunPos, File sprite, Size size) {
+	public Plot(int[] location, SunReceived sunPos, File sprite, Size size, Garden garden) {
 		this.location = location;
-		this.growthDays = growthDays;
 		this.sunPos = sunPos;
 		this.sprite = sprite;
 		this.size = size;
 		this.soilWater = 0.0;
 		this.isWatered = soilWater > 0.0;
+		this.garden = garden;
 	}
 	
 	/**
@@ -56,8 +56,22 @@ public class Plot {
 	/**
 	 * 
 	 */
+	public void decreaseWater() {
+		if (soilWater > 0.24) {
+			soilWater -= 0.25;
+		}
+	}
+	
+	/**
+	 * 
+	 */
 	public int harvest(Map<String, Integer> inventory, int amount) {
-		inventory.put(plant.getName(), inventory.get(plant.getName()) + amount); // increments the count of plant by amount
+		if (inventory.containsKey(plant.getName())) {
+			inventory.put(plant.getName(), inventory.get(plant.getName()) + amount); // increments the count of plant by amount
+		}
+		else {
+			inventory.put(plant.getName(), amount);
+		}
 		return amount;
 	}
 	
@@ -98,13 +112,6 @@ public class Plot {
 	}
 
 	/**
-	 * @return the growthDays
-	 */
-	public int getGrowthDays() {
-		return growthDays;
-	}
-
-	/**
 	 * @return the sunPos
 	 */
 	public SunReceived getSunPos() {
@@ -135,7 +142,15 @@ public class Plot {
 	/**
 	 * @param location the location to set
 	 */
-	public void setLocation(int[] location) {
-		this.location = location;
+	public void setLocation(int x, int y) {
+		this.location[0] = x;
+		this.location[1] = y;
+	}
+
+	/**
+	 * @return the garden
+	 */
+	public Garden getGarden() {
+		return garden;
 	}
 }

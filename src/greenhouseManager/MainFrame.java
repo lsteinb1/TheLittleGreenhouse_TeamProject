@@ -20,7 +20,8 @@ import edu.princeton.cs.algs4.Topological;
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
 	private static MainFrame mainFrame;
-	private static Greenhouse greenhouse = new Greenhouse(0, new LinearProbingHashST<String, Garden>());
+	private static Greenhouse greenhouse = new Greenhouse(new LinearProbingHashST<String, Garden>());
+	private static GraphicsPanel graphicsPanel;
 	
 	private Dimension smallSize = new Dimension(1000, 700);
 	private Dimension largeSize = new Dimension(1920, 1080);
@@ -43,22 +44,27 @@ public class MainFrame extends JFrame {
         int height = this.getHeight();
         
         // Box garden
-        Plot boxPlot1 = new Plot(new int[] {width / 5, (int)(height * 0.36)}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot1.png"), Size.LARGE); // was (200, 250), then width / 5, height * 0.36
- 		Plot boxPlot2 = new Plot(new int[] {(int)(width * 0.55), (int)(height * 0.27)}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot2.png"), Size.LARGE); // was (550, 190), then width * 0.55, height * 0.27
- 		Plot boxPlot3 = new Plot(new int[] {(int)(width * 0.85), (int)(height * 0.2)}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE); // was (880, 140), then width * 0.85, height * 0.2
- 		Plot boxPlot4 = new Plot(new int[] {(int)(width * 1.13), height / 7}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE); // was (1200, 100), then width * 1.2, height / 7
- 		Plot floorPot = new Plot(new int[] {-155, 435}, 0, SunReceived.FULL_SUN,
- 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\floorPotPlot.png"), Size.SMALL); // was (-175, 465)
- 		Garden boxGarden = new Garden(new LinearProbingHashST<String, Plot>());
+        Garden boxGarden = new Garden(new LinearProbingHashST<String, Plot>());
+        Plot boxPlot1 = new Plot(new int[] {width / 5, (int)(height * 0.36)}, SunReceived.FULL_SUN,
+ 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot1.png"), Size.LARGE, boxGarden); // was (200, 250), then width / 5, height * 0.36
+ 		Plot boxPlot2 = new Plot(new int[] {(int)(width * 0.55), (int)(height * 0.27)}, SunReceived.FULL_SUN,
+ 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot2.png"), Size.LARGE, boxGarden); // was (550, 190), then width * 0.55, height * 0.27
+ 		Plot boxPlot3 = new Plot(new int[] {(int)(width * 0.85), (int)(height * 0.2)}, SunReceived.FULL_SUN,
+ 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot3.png"), Size.LARGE, boxGarden); // was (880, 140), then width * 0.85, height * 0.2
+ 		Plot boxPlot4 = new Plot(new int[] {(int)(width * 1.13), height / 7}, SunReceived.FULL_SUN,
+ 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\Plot4.png"), Size.LARGE, boxGarden); // was (1200, 100), then width * 1.2, height / 7
+ 		Plot floorPot = new Plot(new int[] {-155, 435}, SunReceived.FULL_SUN,
+ 				new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\floorPotPlot.png"), Size.SMALL, boxGarden); // was (-175, 465)
  		boxGarden.getPlots().put("Plot1", boxPlot1);
+ 		greenhouse.getAllPlots().enqueue(boxPlot1);
  		boxGarden.getPlots().put("Plot2", boxPlot2);
+ 		greenhouse.getAllPlots().enqueue(boxPlot2);
  		boxGarden.getPlots().put("Plot3", boxPlot3);
+ 		greenhouse.getAllPlots().enqueue(boxPlot3);
  		boxGarden.getPlots().put("Plot4", boxPlot4);
+ 		greenhouse.getAllPlots().enqueue(boxPlot4);
  		boxGarden.getPlots().put("FloorPot", floorPot);
+ 		greenhouse.getAllPlots().enqueue(floorPot);
  		greenhouse.getGardens().put("BoxGarden", boxGarden);
  		
  		EdgeWeightedSymbolDigraph seedUnlockDigraph = new EdgeWeightedSymbolDigraph("src\\greenhouseManager\\Resources\\SeedUnlockDigraph.txt", ",");
@@ -73,7 +79,7 @@ public class MainFrame extends JFrame {
 		System.out.println(paths.pathTo(4));
 		*/
         
-        GraphicsPanel graphicsPanel = new GraphicsPanel();
+        graphicsPanel = new GraphicsPanel();
         this.add(graphicsPanel);
         
         SwingUtilities.invokeLater(() -> {
@@ -96,20 +102,15 @@ public class MainFrame extends JFrame {
 		return mainFrame;
 	}
 
+	/**
+	 * @return the graphicsPanel
+	 */
+	public static GraphicsPanel getGraphicsPanel() {
+		return graphicsPanel;
+	}
+
 	public static void main(String[] args) {
 		mainFrame = new MainFrame();
-		
-		/*
-		// Prototype garden
-		Plot potPlot = new Plot(new int[] {145, 296}, 0, SunReceived.FULL_SUN,
-				new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\potPlot.png"), Size.SMALL);
-		Plot largePlot = new Plot(new int[] {475, 320},  0, SunReceived.FULL_SUN,
-				new File("src\\greenhouseManager\\Resources\\PrototypeAssets\\largePlot.png"), Size.LARGE);
-		Garden prototypeGarden = new Garden(new LinearProbingHashST<String, Plot>());
-		prototypeGarden.getPlots().put("TablePot", potPlot);
-		prototypeGarden.getPlots().put("LargePlot", largePlot);
-		greenhouse.getGardens().put("PrototypeGarden", prototypeGarden);
-		*/
 	}
 
 }

@@ -1,6 +1,12 @@
 package greenhouseManager;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Timer;
+
 import edu.princeton.cs.algs4.LinearProbingHashST;
+import edu.princeton.cs.algs4.Queue;
 
 /**
  * Handles the current day, types of plants, and counts of plants, as well as holding Gardens.
@@ -8,19 +14,38 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
  * @author Lydia
  */
 public class Greenhouse {
-	private int currentDay = 0;
+	private int currentDay = 1;
 	private static LinearProbingHashST<String, Plant> plantTypes = new LinearProbingHashST<>();
 	private LinearProbingHashST<String, Garden> gardens;
-	private int allPlantsCount;
+	private Queue<Plant> allPlants = new Queue<>();
+	private Queue<Plot> allPlots = new Queue<>();
+	private int delay = 0;
+	private Timer dayTimer;
+	private int milliseconds = 0;
+	private int dayMilliseconds = 600;
 	
 	/**
 	 * @param currentDay
 	 * @param plantTypes
 	 * @param gardens
 	 */
-	public Greenhouse(int currentDay, LinearProbingHashST<String, Garden> gardens) {
-		this.currentDay = currentDay;
+	public Greenhouse(LinearProbingHashST<String, Garden> gardens) {
 		this.gardens = gardens;
+		
+		dayTimer = new Timer(delay, null);
+		
+		dayTimer.start();
+		
+		dayTimer.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				milliseconds++;
+				if (milliseconds >= dayMilliseconds) {
+					nextDay();
+					milliseconds = 0;
+				}
+			}
+		});
 		
 		// Instantiate all plants and their seeds
 		plantTypes.put("Tomato", new Produce("Tomato", 15, WateringReqs.HIGH_WATER_NEED, SunReceived.FULL_SUN, Size.MEDIUM));
@@ -46,7 +71,16 @@ public class Greenhouse {
 	 */
 	public void nextDay() {
 		currentDay++;
-		
+		MainFrame.getGraphicsPanel().getDayCounter().setText("Day: " + currentDay);
+		for (Plant plant : allPlants) {
+			if (!plant.isMature() && plant.getPlot().getSoilWater() >= plant.getSoilWaterReq()) { // && plant.getPlot().getSunPos() == plant.getSunReqs()
+				plant.advanceGrowth();
+			}
+		}
+		for (Plot plot : allPlots) {
+			plot.decreaseWater();
+		}
+		MainFrame.getGraphicsPanel().repaint();
 	}
 
 	/**
@@ -56,10 +90,11 @@ public class Greenhouse {
 		return currentDay;
 	}
 	
-	public void addPlant(Plant plant, Garden garden) {
-		plant.setCount(plant.getCount() + 1);
-		garden.setPlantCount(garden.getPlantCount() + 1);
-		allPlantsCount++;
+	public void addPlant(Plant plant, Plot plot) {
+		plantTypes.get(plant.getName()).setCount(plant.getCount() + 1);
+		plot.getGarden().setPlantCount(plot.getGarden().getPlantCount() + 1);
+		plant.setPlot(plot);
+		allPlants.enqueue(plant);
 	}
 
 	/**
@@ -72,8 +107,15 @@ public class Greenhouse {
 	/**
 	 * @return the allPlantsCount
 	 */
-	public int getAllPlantsCount() {
-		return allPlantsCount;
+	public Queue<Plant> getAllPlants() {
+		return allPlants;
+	}
+
+	/**
+	 * @return the allPlots
+	 */
+	public Queue<Plot> getAllPlots() {
+		return allPlots;
 	}
 
 	/**

@@ -79,6 +79,6 @@ public class Flower extends Plant implements Cloneable {
 	
 	@Override
 	protected Plant clone() {
-		return new Flower(name, sellPrice, this.getWateringReqs(), this.getSunReqs(), this.getSize());
+		return new Flower(this.getName(), this.getSellPrice(), this.getWateringReqs(), this.getSunReqs(), this.getSize());
 	}
 }

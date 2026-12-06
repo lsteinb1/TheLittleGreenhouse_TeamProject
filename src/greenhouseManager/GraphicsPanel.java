@@ -46,6 +46,7 @@ public class GraphicsPanel extends JPanel {
 
 	protected MouseEvent mouseEvent;
 	private Graphics2D graphics; // for use with draw() method, for drawing an image from a file
+	private JLabel dayCounter = new JLabel("Day: " + MainFrame.getGreenhouse().getCurrentDay());
 	
 	// plots in Box Garden room
 	private Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
@@ -76,7 +77,13 @@ public class GraphicsPanel extends JPanel {
 		this.addMouseListener(new MouseListener() {
 	        @Override
             public void mouseClicked(MouseEvent e){
-				Seed currentSeed = Greenhouse.getPlantTypes().get("Sunflower").getSeed();
+	        	Seed currentSeed;
+	        	if (selectedSeed != null) {
+	        		currentSeed = Greenhouse.getPlantTypes().get(selectedSeed.split(" ")[0]).getSeed();
+	        	}
+	        	else {
+	        		currentSeed = null;
+	        	}
 				
             	Point clicked = e.getPoint();
     			
@@ -180,13 +187,6 @@ public class GraphicsPanel extends JPanel {
 	    
 	    // Box Garden Screen
 	    if (currentScene == 1) {
-	    	//Plot plot1 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot1");
-	    	//Plot plot2 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot2");
-	    	//Plot plot3 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot3");
-	    	//Plot plot4 = MainFrame.getGreenhouse().getGardens().get("BoxGarden").getPlots().get("Plot4");
-	    	
-	    	//plot1.setLocation(new int[] {MainFrame.getMainFrame().getWidth() / 5, (int)(MainFrame.getMainFrame().getHeight() * 0.36)});
-	    	
 	    	BufferedImage background = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\background.png"));
 	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\foreground.png"));
@@ -211,15 +211,6 @@ public class GraphicsPanel extends JPanel {
     		String filenamePotPlot = waterSaturatedSprite(floorPot.getSoilWater(), "BoxGardenScreen", "potPlot");
     		BufferedImage potPlotImg = imgFromFile(new File(filenamePotPlot));
     		g2.drawImage(potPlotImg.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), floorPot.getX(), floorPot.getY(), this);
-    		
-    		/*
-    		// for showing hitboxes
-    		g2.drawRect(plot1Bounds.x, plot1Bounds.y, plot1Bounds.width, plot1Bounds.height);
-			g2.drawRect(plot2Bounds.x, plot2Bounds.y, plot2Bounds.width, plot2Bounds.height);
-			g2.drawRect(plot3Bounds.x, plot3Bounds.y, plot3Bounds.width, plot3Bounds.height);
-			g2.drawRect(plot4Bounds.x, plot4Bounds.y, plot4Bounds.width, plot4Bounds.height);
-			g2.drawRect(potPlotBounds.x, potPlotBounds.y, potPlotBounds.width, potPlotBounds.height);
-			*/
     		
     		if (plot1.getPlant() != null) {
     			String plot1PlantFilename = checkForGrowth(plot1);
@@ -280,6 +271,13 @@ public class GraphicsPanel extends JPanel {
     		
     		g2.drawImage(imgFromFile(floorPot.getSprite()), floorPot.getX(), floorPot.getY(), this);
 	    	
+	    }
+	   // Shelves Screen
+	    else if (currentScene == 2) {
+	    	BufferedImage background = imgFromFile(new File("src\\greenhouseManager\\Resources\\ShelvesScreen\\background.png"));
+	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
+	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\ShelvesScreen\\foreground.png"));
+	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    }
 	    // Table Screen
 	    else if (currentScene == 3) {
@@ -373,12 +371,18 @@ public class GraphicsPanel extends JPanel {
 	 * @param currentSeed
 	 */
 	private void plantProgression(Plot plot, Seed currentSeed) {
+		if (currentSeed == null) {
+			return;
+		}
 		if(plot.getPlant() == null) {
 			plot.plantSeed(currentSeed);
+			MainFrame.getGreenhouse().addPlant(plot.getPlant(), plot);
+			plot.getPlant().setDayPlanted(MainFrame.getGreenhouse().getCurrentDay());
 		}
+		/*
 		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.25 && plot.getSunPos() == plot.getPlant().getSunReqs()){
 			plot.getPlant().advanceGrowth();
-		}
+		}*/
 		else if (plot.getPlant().isMature()) {
 			plot.harvest(inventory, 1);
 			plot.getPlant().setGrowthStage(GrowthStage.PLANT);
@@ -409,21 +413,29 @@ public class GraphicsPanel extends JPanel {
 	    return img;
 	}
 	
+    /**
+	 * @return the dayCounter
+	 */
+	public JLabel getDayCounter() {
+		return dayCounter;
+	}
+	
 	
 	/*
 	 *
 	 * From Rowan's MainFrame 
 	 * 
 	 */
-	
-    // Scene constants
+
+
+	// Scene constants
     private static final int BACK_WALL = 3;
 
     // Available greenhouse perspectives
     private final String[] scenes = {
         "Entrance",
         "Left Side - Box Garden",
-        "Right Side",
+        "Right Side - Shelf Gardens",
         "Back Wall"
     };
 
@@ -431,7 +443,7 @@ public class GraphicsPanel extends JPanel {
     private final String[] imagePaths = {
     	    "/greenhouseManager/Resources/PrototypeAssets/background.png",
     	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
-    	    "/greenhouseManager/Resources/PrototypeAssets/foregroundAndDirt.png",
+    	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
     	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
     	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
     	};
@@ -475,16 +487,32 @@ private void initializeInventory() {
     inventory.put("Tomato", 3);
     inventory.put("Basil", 2);
     inventory.put("Strawberry", 1);
-    inventory.put("TomatoSeed", 3);
-    inventory.put("Hydrangea", 0);
-    inventory.put("Blackberry", 0);
-    inventory.put("Carrot", 0);
-    inventory.put("Mint", 0);
-    inventory.put("Sunflower", 0);
+    inventory.put("Tomato Seed", 3);
+    inventory.put("Basil Seed", 2);
+    inventory.put("Hydrangea Seed", 2);
+    inventory.put("Strawberry Seed", 2);
+    inventory.put("Blackberry Seed", 2);
+    inventory.put("Carrot Seed", 2);
+    inventory.put("Mint Seed", 2);
+    inventory.put("Sunflower Seed", 2);
 
     plantPrices.put("Tomato", 15);
     plantPrices.put("Basil", 10);
     plantPrices.put("Strawberry", 25);
+    plantPrices.put("Hydrangea", 18);
+    plantPrices.put("Blackberry", 25);
+    plantPrices.put("Carrot", 13);
+    plantPrices.put("Mint", 10);
+    plantPrices.put("Sunflower", 20);
+    
+    seedPrices.put("Tomato Seed", 10);
+    seedPrices.put("Basil Seed", 8);
+    seedPrices.put("Strawberry Seed", 20);
+    seedPrices.put("Hydrangea Seed", 15);
+    seedPrices.put("Blackberry Seed", 20);
+    seedPrices.put("Carrot Seed", 8);
+    seedPrices.put("Mint Seed", 8);
+    seedPrices.put("Sunflower Seed", 18);
 
     plantIcons.put("Tomato","/greenhouseManager/Resources/items/tomato.png");
     plantIcons.put("Basil","/greenhouseManager/Resources/items/basil.png");
@@ -495,7 +523,14 @@ private void initializeInventory() {
     plantIcons.put("Mint", "/greenhouseManager/Resources/items/mint.png");
     plantIcons.put("Sunflower", "/greenhouseManager/Resources/items/sunflower.png");
     
-    plantIcons.put("TomatoSeed", "/greenhouseManager/Resources/items/SeedPackets/tomatoSeedPacket.png");
+    plantIcons.put("Tomato Seed", "/greenhouseManager/Resources/items/SeedPackets/tomatoSeed.png");
+    plantIcons.put("Basil Seed", "/greenhouseManager/Resources/items/SeedPackets/basilSeed.png");
+    plantIcons.put("Blackberry Seed", "/greenhouseManager/Resources/items/SeedPackets/blackberrySeed.png");
+    plantIcons.put("Carrot Seed", "/greenhouseManager/Resources/items/SeedPackets/carrotSeed.png");
+    plantIcons.put("Hydrangea Seed", "/greenhouseManager/Resources/items/SeedPackets/hydrangeaSeed.png");
+    plantIcons.put("Mint Seed", "/greenhouseManager/Resources/items/SeedPackets/mintSeed.png");
+    plantIcons.put("Strawberry Seed", "/greenhouseManager/Resources/items/SeedPackets/strawberrySeed.png");
+    plantIcons.put("Sunflower Seed", "/greenhouseManager/Resources/items/SeedPackets/sunflowerSeed.png");
 }
 
 
@@ -514,6 +549,10 @@ private void initializeInventory() {
 
         header.add(sceneTitle, BorderLayout.CENTER);
         header.add(moneyLabel, BorderLayout.EAST);
+        
+        
+        dayCounter.setSize(100,100);
+        header.add(dayCounter, BorderLayout.WEST);
 
         add(header, BorderLayout.NORTH);
     }
@@ -694,7 +733,7 @@ private void initializeInventory() {
         }
 
         // Fill remaining slots
-        while (slot < 9) {
+        while (slot < 10) {
 
             JButton emptySlot = new JButton();
 

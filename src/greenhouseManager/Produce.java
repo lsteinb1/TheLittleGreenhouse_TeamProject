@@ -82,6 +82,6 @@ public class Produce extends Plant implements Cloneable {
 	
 	@Override
 	protected Plant clone() {
-		return new Produce(name, sellPrice, this.getWateringReqs(), this.getSunReqs(), this.getSize());
+		return new Produce(this.getName(), this.getSellPrice(), this.getWateringReqs(), this.getSunReqs(), this.getSize());
 	}
 }
