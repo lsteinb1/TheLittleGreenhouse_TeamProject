@@ -1,3 +1,4 @@
+
 package greenhouseManager;
 
 import javax.swing.JFrame;
@@ -14,6 +15,9 @@ import javax.swing.TransferHandler;
 
 import javax.imageio.ImageIO;
 
+import edu.princeton.cs.algs4.LinearProbingHashST;
+import edu.princeton.cs.algs4.StdRandom;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -22,7 +26,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.RenderingHints;
+import java.awt.Rectangle;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
@@ -43,7 +47,12 @@ import java.util.Map;
 @SuppressWarnings("serial")
 public class MainFrame extends JPanel {
 
-    // Scene constants
+    private static Greenhouse greenhouse;
+    private BufferedImage plotImage;
+
+    // Scene indexes
+    private static final int LEFT_SIDE = 1;
+    private static final int RIGHT_SIDE = 2;
     private static final int BACK_WALL = 3;
 
     // Available greenhouse perspectives
@@ -60,8 +69,7 @@ public class MainFrame extends JPanel {
         "/greenhouseManager/Resources/PrototypeAssets/background.png",
         "/greenhouseManager/Resources/PrototypeAssets/plots.png",
         "/greenhouseManager/Resources/PrototypeAssets/seeds.png",
-        "/greenhouseManager/Resources/PrototypeAssets/chest.png",
-        "/greenhouseManager/Resources/PrototypeAssets/largePlotWatered.png"
+        "/greenhouseManager/Resources/PrototypeAssets/chest.png"
     };
 
     // Current scene
@@ -71,6 +79,9 @@ public class MainFrame extends JPanel {
     private JButton leftButton;
     private JButton rightButton;
     private JButton chestButton;
+    private JButton nextDayButton;
+
+    private JButton[] seedButtons = new JButton[4];
 
     private JLabel sceneTitle;
     private JLabel moneyLabel;
@@ -84,11 +95,34 @@ public class MainFrame extends JPanel {
     // Player inventory
     private final Map<String, Integer> inventory = new LinkedHashMap<>();
 
-    // Plant selling prices
+    // Seed packet prices
+    private final Map<String, Integer> seedPrices = new LinkedHashMap<>();
+
+    // Seed packet to plant mapping
+    private final Map<String, String> seedToPlant = new LinkedHashMap<>();
+
+    // Vegetable selling prices
     private final Map<String, Integer> plantPrices = new LinkedHashMap<>();
 
     // Plant icon locations
     private final Map<String, String> plantIcons = new LinkedHashMap<>();
+
+    // Selected seed packet
+    private String selectedSeed = null;
+
+    // Garden plots
+    private final Plot[] plots = new Plot[4];
+
+    // Box Garden images
+    private BufferedImage boxGardenBackground;
+    private BufferedImage boxGardenForeground;
+
+    // Cache loaded images
+    private final Map<String, BufferedImage> imageCache = new LinkedHashMap<>();
+
+    // Plot display dimensions
+    private static final int PLOT_WIDTH = 110;
+    private static final int PLOT_HEIGHT = 65;
 
 
     // Constructor
@@ -98,10 +132,13 @@ public class MainFrame extends JPanel {
         setBackground(new Color(230, 235, 220));
 
         initializeInventory();
+        initializePlots();
 
         createHeader();
         createScene();
         createNavigation();
+        createSeedShop();
+        createNextDayButton();
         createInventory();
 
         updateScene();
@@ -116,38 +153,120 @@ public class MainFrame extends JPanel {
             JFrame window = new JFrame("The Little Greenhouse");
 
             window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
             window.setSize(1000, 700);
-
             window.setMinimumSize(new Dimension(800, 600));
-
             window.setLocationRelativeTo(null);
 
             MainFrame game = new MainFrame();
 
             window.add(game);
-
             window.setVisible(true);
         });
     }
 
 
-    // Initialize sample inventory and prices
+    // Initialize sample inventory, prices, and seed types
     private void initializeInventory() {
 
+        seedPrices.put("Tomato Seeds", 5);
+        seedPrices.put("Basil Seeds", 4);
+        seedPrices.put("Strawberry Seeds", 8);
+        seedPrices.put("Carrot Seeds", 6);
+
+        seedToPlant.put("Tomato Seeds", "Tomato");
+        seedToPlant.put("Basil Seeds", "Basil");
+        seedToPlant.put("Strawberry Seeds", "Strawberry");
+        seedToPlant.put("Carrot Seeds", "Carrot");
+
+        for (String seed : seedPrices.keySet()) {
+            inventory.put(seed, 0);
+        }
+
+        // Starting harvested produce
         inventory.put("Tomato", 3);
         inventory.put("Basil", 2);
         inventory.put("Strawberry", 1);
+        inventory.put("Carrot", 0);
 
+        // Selling prices
         plantPrices.put("Tomato", 15);
         plantPrices.put("Basil", 10);
         plantPrices.put("Strawberry", 25);
+        plantPrices.put("Carrot", 12);
 
-        plantIcons.put("Tomato","/greenhouseManager/Resources/PrototypeAssets/items/tomato.png");
-
+        // Plant icons
+        plantIcons.put("Tomato", "/greenhouseManager/Resources/PrototypeAssets/items/tomato.png");
         plantIcons.put("Basil", "/greenhouseManager/Resources/PrototypeAssets/items/basil.png");
+        plantIcons.put("Strawberry", "/greenhouseManager/Resources/PrototypeAssets/items/strawberry.png");
+        plantIcons.put("Carrot", "/greenhouseManager/Resources/PrototypeAssets/items/carrot.png");
+    }
 
-        plantIcons.put("Strawberry","/greenhouseManager/Resources/PrototypeAssets/items/strawberry.png");
+
+    // Get the greenhouse
+    public static Greenhouse getGreenhouse() {
+        return greenhouse;
+    }
+
+
+    // Create the greenhouse and its garden plots
+    private void initializePlots() {
+
+        greenhouse = new Greenhouse(0, createPlantTypes());
+
+        String[] plotNames = {"Plot1", "Plot2", "Plot3", "Plot4"};
+
+        for (int i = 0; i < plots.length; i++) {
+
+            plots[i] = new Plot(new int[] {i, 0}, null, false, 0);
+
+            greenhouse.addPlot("BoxGarden", plotNames[i], plots[i]);
+        }
+
+        greenhouse.addPlot("BoxGarden", "FloorPot", new Plot(new int[] {0, 0}, null, false, 0));
+
+        // Load the Box Garden background layers
+        plotImage = loadImage("/greenhouseManager/Resources/PrototypeAssets/plots.png");
+    }
+
+
+    // Load an image from resources
+    private BufferedImage loadImage(String path) {
+
+        if (path == null) {
+            return null;
+        }
+
+        if (imageCache.containsKey(path)) {
+            return imageCache.get(path);
+        }
+
+        try {
+
+            URL imageURL = MainFrame.class.getResource(path);
+
+            if (imageURL == null) {
+                System.out.println("Image not found: " + path);
+                return null;
+            }
+
+            BufferedImage image = ImageIO.read(imageURL);
+
+            if (image == null) {
+                System.out.println("Unsupported image: " + path);
+                return null;
+            }
+
+            imageCache.put(path, image);
+
+            return image;
+
+        } catch (IOException e) {
+
+            System.out.println("Could not load image: " + path);
+            e.printStackTrace();
+
+            return null;
+        }
     }
 
 
@@ -157,19 +276,15 @@ public class MainFrame extends JPanel {
         JPanel header = new JPanel(new BorderLayout());
 
         header.setBackground(new Color(220, 230, 210));
-
         header.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
 
         sceneTitle = new JLabel("", SwingConstants.CENTER);
-
         sceneTitle.setFont(new Font("Arial", Font.BOLD, 22));
 
         moneyLabel = new JLabel();
-
         moneyLabel.setFont(new Font("Arial", Font.BOLD, 16));
 
         header.add(sceneTitle, BorderLayout.CENTER);
-
         header.add(moneyLabel, BorderLayout.EAST);
 
         add(header, BorderLayout.NORTH);
@@ -181,25 +296,18 @@ public class MainFrame extends JPanel {
 
         sceneImage = new SceneImage();
 
-        // Invisible selling drop zone
         chestButton = new JButton();
 
         chestButton.setOpaque(false);
-
         chestButton.setContentAreaFilled(false);
-
         chestButton.setBorderPainted(false);
-
         chestButton.setFocusPainted(false);
+        chestButton.setToolTipText("Drag here to sell harvested vegetables");
 
-        chestButton.setToolTipText("Drag here to sell plants");
-
-        // Handle dropped inventory items
         chestButton.setTransferHandler(new TransferHandler() {
 
             @Override
             public boolean canImport(TransferSupport support) {
-
                 return currentScene == BACK_WALL && support.isDataFlavorSupported(DataFlavor.stringFlavor);
             }
 
@@ -213,18 +321,13 @@ public class MainFrame extends JPanel {
                 try {
 
                     Transferable transferable = support.getTransferable();
-
-                    String plantName = (String)
-                       transferable.getTransferData(DataFlavor.stringFlavor);
-
-                    System.out.println("Attempting to sell: " + plantName);
+                    String plantName = (String) transferable.getTransferData(DataFlavor.stringFlavor);
 
                     return sellPlant(plantName);
 
                 } catch (Exception e) {
 
                     e.printStackTrace();
-
                     return false;
                 }
             }
@@ -240,14 +343,11 @@ public class MainFrame extends JPanel {
     private void createNavigation() {
 
         leftButton = new JButton("‹");
-
         rightButton = new JButton("›");
 
         leftButton.setFont(new Font("Dialog", Font.BOLD, 48));
-
         rightButton.setFont(new Font("Dialog", Font.BOLD, 48));
 
-        // Transparent buttons
         leftButton.setContentAreaFilled(false);
         rightButton.setContentAreaFilled(false);
 
@@ -260,13 +360,87 @@ public class MainFrame extends JPanel {
         leftButton.setForeground(Color.WHITE);
         rightButton.setForeground(Color.WHITE);
 
-        // Navigation actions
         leftButton.addActionListener(e -> changeScene(-1));
-
         rightButton.addActionListener(e -> changeScene(1));
 
         sceneImage.add(leftButton);
         sceneImage.add(rightButton);
+    }
+
+
+    // Create the four seed shop buttons
+    private void createSeedShop() {
+
+        int index = 0;
+
+        for (String seedName : seedPrices.keySet()) {
+
+            int price = seedPrices.get(seedName);
+
+            JButton button = new JButton("<html><center><b>" + seedName + "</b><br>$" + price + "</center></html>");
+
+            button.setFont(new Font("Arial", Font.BOLD, 13));
+            button.setBackground(new Color(225, 210, 165));
+            button.setForeground(new Color(55, 45, 30));
+            button.setBorder(BorderFactory.createLineBorder(new Color(100, 75, 45), 2));
+            button.setFocusPainted(false);
+            button.setToolTipText("<html><b>" + seedName + "</b><br>Price: $" + price + "<br>Click to purchase one packet.</html>");
+
+            button.addActionListener(e -> buySeeds(seedName));
+
+            seedButtons[index] = button;
+            sceneImage.add(button);
+
+            index++;
+        }
+    }
+
+
+    // Buy one packet of seeds
+    private void buySeeds(String seedName) {
+
+        int price = seedPrices.get(seedName);
+
+        if (money < price) {
+            JOptionPane.showMessageDialog(this, "You don't have enough money to buy " + seedName + ".", "Not Enough Money", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        money -= price;
+
+        inventory.put(seedName, inventory.get(seedName) + 1);
+
+        moneyLabel.setText("$" + money);
+
+        updateInventory();
+
+        JOptionPane.showMessageDialog(this, "Purchased " + seedName + "!\n\n" + "Price: $" + price + "\n" + "Remaining money: $" + money, "Seed Shop", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+
+    // Create the next day button
+    private void createNextDayButton() {
+
+        nextDayButton = new JButton("Next Day");
+
+        nextDayButton.setFont(new Font("Arial", Font.BOLD, 14));
+        nextDayButton.setBackground(new Color(220, 195, 135));
+        nextDayButton.setFocusPainted(false);
+
+        nextDayButton.addActionListener(e -> advanceDay());
+
+        sceneImage.add(nextDayButton);
+    }
+
+
+    // Advance the game by one day
+    private void advanceDay() {
+
+        greenhouse.nextDay();
+
+        sceneImage.repaint();
+
+        JOptionPane.showMessageDialog(this, "A new day has begun!\nWatered plants have grown.", "Greenhouse", JOptionPane.INFORMATION_MESSAGE);
     }
 
 
@@ -276,7 +450,6 @@ public class MainFrame extends JPanel {
         inventoryPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
 
         inventoryPanel.setBackground(new Color(70, 65, 48, 220));
-
         inventoryPanel.setBorder(BorderFactory.createLineBorder(new Color(190, 170, 120), 2));
 
         sceneImage.add(inventoryPanel);
@@ -290,102 +463,120 @@ public class MainFrame extends JPanel {
 
         inventoryPanel.removeAll();
 
-        // Nine inventory slots
-        for (int slot = 0; slot < 9; slot++) {
+        int slot = 0;
+
+        for (String itemName : inventory.keySet()) {
+
+            if (slot >= 9) {
+                break;
+            }
+
+            int quantity = inventory.get(itemName);
 
             JButton itemButton = new JButton();
 
             itemButton.setPreferredSize(new Dimension(55, 55));
-
             itemButton.setBackground(new Color(145, 125, 90));
-
             itemButton.setBorder(BorderFactory.createLineBorder(new Color(75, 60, 40), 2));
-
             itemButton.setFocusPainted(false);
 
-            // Get plant names in inventory order
-            String[] plants = inventory.keySet().toArray(new String[0]);
+            String iconPath = plantIcons.get(itemName);
 
-            if (slot < plants.length) {
+            if (iconPath != null) {
+                loadPlantIcon(itemButton, iconPath);
+            } else {
+                itemButton.setText("<html><center>" + itemName.replace(" ", "<br>") + "</center></html>");
+            }
 
-                String plant = plants[slot];
+            // Hover information
+            itemButton.setToolTipText("<html><b>" + itemName + "</b><br>Quantity: " + quantity + (seedPrices.containsKey(itemName) ? "<br>Click to select for planting." : "<br>Drag to the selling chest.") + "</html>");
 
-                int quantity = inventory.get(plant);
+            // Select seed packet
+            if (seedPrices.containsKey(itemName)) {
 
-                if (quantity > 0) {
+                itemButton.addActionListener(e -> {
 
-                    // Load plant icon
-                    String iconPath = plantIcons.get(plant);
+                    if (inventory.get(itemName) > 0) {
+                        selectedSeed = itemName;
+                        updateInventory();
+                    }
+                });
 
-                    loadPlantIcon(itemButton, iconPath);
-
-                    // Hover information
-                    itemButton.setToolTipText("<html><b>" + plant +"</b><br>Quantity: " + quantity +"</html>");
-
-                    // Enable dragging
-                    itemButton.setTransferHandler(new PlantTransferHandler(plant));
-
-                    // Start drag when mouse moves
-                    itemButton.addMouseMotionListener(
-                        new MouseAdapter() {
-
-                            private boolean dragStarted = false;
-
-                            @Override
-                            public void mouseDragged(MouseEvent e) {
-
-                                if (!dragStarted) {
-
-                                    dragStarted = true;
-
-                                    itemButton.getTransferHandler().exportAsDrag(itemButton,e,TransferHandler.COPY);
-                                }
-                            }
-                        }
-                    );
-
-                    itemButton.addMouseListener(
-                        new MouseAdapter() {
-
-                            @Override
-                            public void mouseReleased(MouseEvent e) {
-                                // Reset drag state for next attempt
-                            }
-                        }
-                    );
+                if (itemName.equals(selectedSeed)) {
+                    itemButton.setBorder(BorderFactory.createLineBorder(Color.YELLOW, 4));
                 }
             }
 
+            // Drag harvested vegetables to sell
+            else if (quantity > 0) {
+
+                itemButton.setTransferHandler(new PlantTransferHandler(itemName));
+
+                itemButton.addMouseMotionListener(new MouseAdapter() {
+
+                    private boolean dragStarted = false;
+
+                    @Override
+                    public void mouseDragged(MouseEvent e) {
+
+                        if (!dragStarted) {
+                            dragStarted = true;
+                            itemButton.getTransferHandler().exportAsDrag(itemButton, e, TransferHandler.COPY);
+                        }
+                    }
+                });
+            }
+
             inventoryPanel.add(itemButton);
+
+            slot++;
+        }
+
+        // Fill remaining slots
+        while (slot < 9) {
+
+            JButton emptySlot = new JButton();
+
+            emptySlot.setPreferredSize(new Dimension(55, 55));
+            emptySlot.setBackground(new Color(145, 125, 90));
+            emptySlot.setBorder(BorderFactory.createLineBorder(new Color(75, 60, 40), 2));
+            emptySlot.setFocusPainted(false);
+
+            inventoryPanel.add(emptySlot);
+
+            slot++;
         }
 
         inventoryPanel.revalidate();
-
         inventoryPanel.repaint();
     }
 
 
     // Load and scale plant icon
-    private void loadPlantIcon(JButton button,String iconPath) {
+    private void loadPlantIcon(JButton button, String iconPath) {
 
         try {
 
             URL imageURL = MainFrame.class.getResource(iconPath);
 
             if (imageURL == null) {
-                System.out.println("Missing icon: " + iconPath);
-
+                System.out.println("Plant icon not found: " + iconPath);
                 return;
             }
 
             BufferedImage iconImage = ImageIO.read(imageURL);
 
-            Image scaledImage = iconImage.getScaledInstance(36,36,Image.SCALE_SMOOTH);
+            if (iconImage == null) {
+                return;
+            }
+
+            Image scaledImage = iconImage.getScaledInstance(36, 36, Image.SCALE_SMOOTH);
 
             button.setIcon(new ImageIcon(scaledImage));
 
         } catch (IOException e) {
 
+            System.out.println("Error loading icon: " + iconPath);
             e.printStackTrace();
         }
     }
@@ -397,54 +588,167 @@ public class MainFrame extends JPanel {
         private final String plantName;
 
         public PlantTransferHandler(String plantName) {
-
             this.plantName = plantName;
         }
 
         @Override
         protected Transferable createTransferable(JComponent component) {
-
             return new StringSelection(plantName);
         }
 
         @Override
         public int getSourceActions(JComponent component) {
-
             return COPY;
         }
     }
 
 
-    // Sell one plant
+    // Sell one harvested vegetable
     private boolean sellPlant(String plantName) {
 
-        Integer quantity = inventory.get(plantName);
-
-        Integer price = plantPrices.get(plantName);
-
-        if (quantity == null || quantity <= 0 || price == null) {
-
+        if (seedPrices.containsKey(plantName)) {
             return false;
         }
 
-        // Remove one plant
+        Integer quantity = inventory.get(plantName);
+        Integer price = plantPrices.get(plantName);
+
+        if (quantity == null || quantity <= 0 || price == null) {
+            return false;
+        }
+
         inventory.put(plantName, quantity - 1);
 
-        // Add money
         money += price;
 
-        // Update interface
         moneyLabel.setText("$" + money);
 
         updateInventory();
 
-        // Sale notification
-        JOptionPane.showMessageDialog(this,"SOLD!\n\n" +"Item: " + plantName + "\n" +"Quantity: 1\n" +"Sale price: +$" + price + "\n\n" +"Wallet: $" + money, "Greenhouse Market",JOptionPane.INFORMATION_MESSAGE);
-
-        System.out.println("Successfully sold " + plantName);
+        JOptionPane.showMessageDialog(this, "SOLD!\n\n" + "Item: " + plantName + "\n" + "Quantity: 1\n" + "Sale price: +$" + price + "\n\n" + "Wallet: $" + money, "Greenhouse Market", JOptionPane.INFORMATION_MESSAGE);
 
         return true;
     }
+
+
+    // Create a new vegetable for planting
+    private Plant createPlant(String plantName) {
+
+        return new Vegetable(plantName, "Green", plantPrices.get(plantName), 0.0, null, null, null, null, GrowthStage.SEED);
+    }
+
+
+    // Create the available plant types
+    private LinearProbingHashST<String, Plant> createPlantTypes() {
+
+        LinearProbingHashST<String, Plant> plantTypes = new LinearProbingHashST<String, Plant>();
+
+        for (String plantName : plantPrices.keySet()) {
+            plantTypes.put(plantName, createPlant(plantName));
+        }
+
+        return plantTypes;
+    }
+
+
+    // Handle clicking on a garden plot
+    private void handlePlotClick(int index) {
+
+        Plot plot = plots[index];
+
+        // Harvest a mature plant
+        if (plot.hasPlant() && plot.isReadyToHarvest()) {
+            harvestPlot(index);
+            return;
+        }
+
+        // Plant a seed if the plot is empty
+        if (!plot.hasPlant()) {
+
+            if (selectedSeed == null) {
+                JOptionPane.showMessageDialog(this, "Select a seed packet from your inventory first.", "No Seed Selected", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+
+            int quantity = inventory.get(selectedSeed);
+
+            if (quantity <= 0) {
+                selectedSeed = null;
+                updateInventory();
+                return;
+            }
+
+            String plantName = seedToPlant.get(selectedSeed);
+
+            Plant newPlant = createPlant(plantName);
+
+            plot.plant(newPlant);
+
+            inventory.put(selectedSeed, quantity - 1);
+
+            selectedSeed = null;
+
+            updateInventory();
+
+            sceneImage.repaint();
+
+            return;
+        }
+
+        // Water an existing plant
+        if (!plot.isWatered()) {
+
+            plot.water();
+
+            sceneImage.repaint();
+
+        } else {
+            JOptionPane.showMessageDialog(this, "This plot has already been watered!", "Greenhouse", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+
+    // Harvest a mature vegetable
+
+ // Harvest a mature vegetable
+ private void harvestPlot(int index) {
+
+     Plot plot = plots[index];
+
+     Plant plant = plot.getPlant();
+
+     if (plant == null || !plant.isMature()) {
+         return;
+     }
+
+     String plantName = plant.getName();
+
+     // Generate a random harvest amount (1-5)
+     int harvestAmount = StdRandom.uniformInt(1, 6);
+
+     // Add harvested vegetables to inventory
+     int currentQuantity = inventory.getOrDefault(plantName, 0);
+
+     inventory.put(plantName, currentQuantity + harvestAmount);
+
+     // Remove the harvested plant from the plot
+     plot.removePlant();
+
+     // Refresh the inventory hotbar
+     updateInventory();
+
+     sceneImage.repaint();
+
+     JOptionPane.showMessageDialog(
+         this,
+         "Harvest complete!\n\n"
+         + "Vegetable: " + plantName + "\n"
+         + "Harvested: " + harvestAmount + "\n"
+         + "Total in inventory: " + inventory.get(plantName),
+         "Harvest",
+         JOptionPane.INFORMATION_MESSAGE);
+ }
+
 
 
     // Change greenhouse perspective
@@ -453,9 +757,7 @@ public class MainFrame extends JPanel {
         int nextScene = currentScene + direction;
 
         if (nextScene >= 0 && nextScene < scenes.length) {
-
             currentScene = nextScene;
-
             updateScene();
         }
     }
@@ -466,21 +768,67 @@ public class MainFrame extends JPanel {
 
         sceneTitle.setText(scenes[currentScene]);
 
-        sceneImage.loadImage(imagePaths[currentScene]);
+        // Only load a regular background when one exists
+        if (currentScene < imagePaths.length && currentScene != LEFT_SIDE) {
+            sceneImage.loadImage(imagePaths[currentScene]);
+        } else {
+            sceneImage.loadImage(null);
+        }
 
         leftButton.setEnabled(currentScene > 0);
-
         rightButton.setEnabled(currentScene < scenes.length - 1);
 
-        // Only show selling zone on Back Wall
         chestButton.setVisible(currentScene == BACK_WALL);
+
+        for (JButton button : seedButtons) {
+            button.setVisible(currentScene == RIGHT_SIDE);
+        }
+
+        nextDayButton.setVisible(currentScene == LEFT_SIDE);
 
         moneyLabel.setText("$" + money);
 
         sceneImage.revalidate();
-
         sceneImage.repaint();
     }
+
+
+    // Draw the Box Garden scene
+//    private void drawBoxGarden(Graphics2D g2) {
+//        if (boxGardenBackground != null) {
+//            g2.drawImage(boxGardenBackground, 0, 0, getWidth(), getHeight(), null);
+//        }
+//
+//        drawPlot(g2, greenhouse.getPlot("BoxGarden", "Plot1"), 0);
+//        drawPlot(g2, greenhouse.getPlot("BoxGarden", "Plot2"), 1);
+//        drawPlot(g2, greenhouse.getPlot("BoxGarden", "Plot3"), 2);
+//        drawPlot(g2, greenhouse.getPlot("BoxGarden", "Plot4"), 3);
+//
+//        if (boxGardenForeground != null) {
+//            g2.drawImage(boxGardenForeground, 0, 0, getWidth(), getHeight(), null);
+//        }
+//    }
+
+
+    // Select the dry or watered plot sprite
+    private String waterSaturatedSprite(double waterLevel, String gardenName, String plotName) {
+
+        String waterState = waterLevel > 0.0 ? "Watered" : "Dry";
+
+        return "/greenhouseManager/Resources/" + gardenName + "/" + plotName + waterState + ".png";
+    }
+
+
+    // Draw an individual garden plot
+	
+//	  private void drawPlot(Graphics2D g2, Plot plot, int index) { if (plot == null
+//	  || plotImage == null) { return; }
+//	  
+//	  Rectangle bounds = sceneImage.getPlotBounds(index);
+//	  
+//	  g2.drawImage(plotImage, bounds.x, bounds.y, bounds.width, bounds.height,
+//	  null); }
+	 
 
 
     // Scene background panel
@@ -488,37 +836,103 @@ public class MainFrame extends JPanel {
 
         private BufferedImage image;
 
+        // Constructor
         public SceneImage() {
 
             setLayout(null);
-
             setBackground(new Color(45, 65, 45));
+
+            // Handle clicks on garden plots
+            addMouseListener(new MouseAdapter() {
+
+                @Override
+                public void mouseClicked(MouseEvent e) {
+
+                    if (currentScene != LEFT_SIDE) {
+                        return;
+                    }
+
+                    for (int i = 0; i < plots.length; i++) {
+
+                        Rectangle bounds = getPlotBounds(i);
+
+                        if (bounds.contains(e.getPoint())) {
+                            handlePlotClick(i);
+                            return;
+                        }
+                    }
+                }
+            });
         }
 
 
         // Load scene image
         public void loadImage(String path) {
 
+            image = loadImageResource(path);
+
+            repaint();
+        }
+
+
+        // Load a scene image resource
+        private BufferedImage loadImageResource(String path) {
+
+            if (path == null) {
+                return null;
+            }
+
             try {
 
                 URL imageURL = MainFrame.class.getResource(path);
 
                 if (imageURL == null) {
-
-                    throw new IOException("Resource not found: " + path);
+                    System.out.println("Scene image not found: " + path);
+                    return null;
                 }
 
-                image = ImageIO.read(imageURL);
+                BufferedImage loadedImage = ImageIO.read(imageURL);
+
+                if (loadedImage == null) {
+                    System.out.println("Unsupported scene image: " + path);
+                }
+
+                return loadedImage;
 
             } catch (IOException e) {
 
-                image = null;
+                System.out.println("Could not load scene image: " + path);
+                e.printStackTrace();
 
-                System.out.println(e.getMessage());
+                return null;
             }
-
-            repaint();
         }
+
+
+        // Get the screen position of a garden plot
+//        private Rectangle getPlotBounds(int index) {
+//
+//            int width = getWidth();
+//            int height = getHeight();
+//
+//            switch (index) {
+//
+//            case 0:
+//                return new Rectangle((int) (width * 0.15), (int) (height * 0.60), PLOT_WIDTH, PLOT_HEIGHT);
+//
+//            case 1:
+//                return new Rectangle((int) (width * 0.37), (int) (height * 0.60), PLOT_WIDTH, PLOT_HEIGHT);
+//
+//            case 2:
+//                return new Rectangle((int) (width * 0.58), (int) (height * 0.60), PLOT_WIDTH, PLOT_HEIGHT);
+//
+//            case 3:
+//                return new Rectangle((int) (width * 0.79), (int) (height * 0.60), PLOT_WIDTH, PLOT_HEIGHT);
+//
+//            default:
+//                return new Rectangle();
+//            }
+//        }
 
 
         // Position scene controls
@@ -526,44 +940,50 @@ public class MainFrame extends JPanel {
         public void doLayout() {
 
             int width = getWidth();
-
             int height = getHeight();
 
-            // Left arrow
-            leftButton.setBounds(10,height / 2 - 35,65,70);
+            leftButton.setBounds(10, height / 2 - 35, 65, 70);
+            rightButton.setBounds(width - 75, height / 2 - 35, 65, 70);
 
-            // Right arrow
-            rightButton.setBounds(width - 75,height / 2 - 35,65,70);
+            inventoryPanel.setBounds(10, height - 85, width - 20, 75);
 
-            // Inventory bar
-            inventoryPanel.setBounds(10,height - 85,width - 20,75);
+            chestButton.setBounds((int) (width * 0.72), (int) (height * 0.30), (int) (width * 0.25), (int) (height * 0.45));
 
-            // Invisible selling drop zone
-            chestButton.setBounds((int)(width * 0.72),(int)(height * 0.30),(int)(width * 0.25),(int)(height * 0.45));
+            // Seed shop buttons
+            int buttonWidth = 145;
+            int buttonHeight = 75;
+            int spacing = 12;
+
+            int totalWidth = (buttonWidth * 4) + (spacing * 3);
+            int startX = (width - totalWidth) / 2;
+
+            for (int i = 0; i < seedButtons.length; i++) {
+                seedButtons[i].setBounds(startX + i * (buttonWidth + spacing), (int) (height * 0.43), buttonWidth, buttonHeight);
+            }
+
+            // Next Day button
+            nextDayButton.setBounds(width - 155, 15, 130, 40);
         }
 
 
-        // Draw scene background
+        // Draw the current scene
         @Override
         protected void paintComponent(Graphics g) {
 
             super.paintComponent(g);
 
-            if (image != null) {
+            Graphics2D g2 = (Graphics2D) g.create();
 
-                Graphics2D g2 = (Graphics2D) g.create();
+            try {
 
-                g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                if (currentScene == LEFT_SIDE) {
+                    drawBoxGarden(g2);
+                } else if (image != null) {
+                    g2.drawImage(image, 0, 0, getWidth(), getHeight(), this);
+                }
 
-                g2.drawImage(image,0,0,getWidth(),getHeight(),this);
-
+            } finally {
                 g2.dispose();
-
-            } else {
-
-                g.setColor(Color.WHITE);
-
-                g.drawString("Scene image not found",20,30);
             }
         }
     }
