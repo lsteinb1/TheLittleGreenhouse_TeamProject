@@ -1,3 +1,8 @@
+<<<<<<< Updated upstream
+=======
+
+package greenhouseManager;
+>>>>>>> Stashed changes
 
 package greenhouseManager;
 
@@ -15,6 +20,10 @@ import javax.swing.TransferHandler;
 
 import javax.imageio.ImageIO;
 
+<<<<<<< Updated upstream
+=======
+import edu.princeton.cs.algs4.DijkstraSP;
+>>>>>>> Stashed changes
 import edu.princeton.cs.algs4.LinearProbingHashST;
 import edu.princeton.cs.algs4.StdRandom;
 
@@ -44,6 +53,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 
+<<<<<<< Updated upstream
 @SuppressWarnings("serial")
 public class MainFrame extends JPanel {
 
@@ -146,10 +156,209 @@ public class MainFrame extends JPanel {
 
 
     // Launch GUI
+=======
+/**
+ * Initializes and manages the main game window.
+ * Creates the greenhouse, gardens, plots, and graphics panel.
+ *
+ * @author Lydia
+ */
+@SuppressWarnings("serial")
+public class MainFrame extends JFrame {
+
+    private static MainFrame mainFrame;
+
+    private static Greenhouse greenhouse =
+            new Greenhouse(0, new LinearProbingHashST<String, Garden>());
+
+    private final Dimension smallSize = new Dimension(1000, 700);
+    private final Dimension largeSize = new Dimension(1920, 1080);
+
+    private GraphicsPanel graphicsPanel;
+
+    private EdgeWeightedSymbolDigraph seedUnlockDigraph;
+    private Topological seedUnlockOrder;
+    private DijkstraSP seedUnlockPaths;
+
+    /**
+     * Initializes the main JFrame and game environment.
+     */
+    public MainFrame() {
+
+        mainFrame = this;
+
+        // Configure JFrame
+        setTitle("The Little Greenhouse");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        setSize(smallSize);
+        setMinimumSize(smallSize);
+        setMaximumSize(largeSize);
+        setPreferredSize(largeSize);
+
+        setLocationRelativeTo(null);
+        setResizable(true);
+
+        // Initialize game objects
+        initializeGardens();
+
+        // Initialize seed unlock graph
+        initializeSeedUnlockGraph();
+
+        // Initialize graphics panel
+        initializeGraphicsPanel();
+    }
+
+    /**
+     * Creates the gardens and their plots.
+     */
+    private void initializeGardens() {
+
+        int width = smallSize.width;
+        int height = smallSize.height;
+
+        // Create Box Garden plots
+        Plot boxPlot1 = new Plot(
+                new int[] {width / 5, (int) (height * 0.36)},
+                0,
+                SunReceived.FULL_SUN,
+                new File("src/greenhouseManager/Resources/BoxGardenScreen/Plot1.png"),
+                Size.LARGE);
+
+        Plot boxPlot2 = new Plot(
+                new int[] {(int) (width * 0.55), (int) (height * 0.27)},
+                0,
+                SunReceived.FULL_SUN,
+                new File("src/greenhouseManager/Resources/BoxGardenScreen/Plot2.png"),
+                Size.LARGE);
+
+        Plot boxPlot3 = new Plot(
+                new int[] {(int) (width * 0.85), (int) (height * 0.2)},
+                0,
+                SunReceived.FULL_SUN,
+                new File("src/greenhouseManager/Resources/BoxGardenScreen/Plot3.png"),
+                Size.LARGE);
+
+        Plot boxPlot4 = new Plot(
+                new int[] {(int) (width * 1.13), height / 7},
+                0,
+                SunReceived.FULL_SUN,
+                new File("src/greenhouseManager/Resources/BoxGardenScreen/Plot4.png"),
+                Size.LARGE);
+
+        Plot floorPot = new Plot(
+                new int[] {-155, 435},
+                0,
+                SunReceived.FULL_SUN,
+                new File("src/greenhouseManager/Resources/BoxGardenScreen/floorPotPlot.png"),
+                Size.SMALL);
+
+        // Create Box Garden
+        Garden boxGarden = new Garden(
+                new LinearProbingHashST<String, Plot>());
+
+        boxGarden.getPlots().put("Plot1", boxPlot1);
+        boxGarden.getPlots().put("Plot2", boxPlot2);
+        boxGarden.getPlots().put("Plot3", boxPlot3);
+        boxGarden.getPlots().put("Plot4", boxPlot4);
+        boxGarden.getPlots().put("FloorPot", floorPot);
+
+        // Add garden to greenhouse
+        greenhouse.getGardens().put("BoxGarden", boxGarden);
+    }
+
+    /**
+     * Initializes the seed unlock graph and graph algorithms.
+     */
+    private void initializeSeedUnlockGraph() {
+
+        seedUnlockDigraph = new EdgeWeightedSymbolDigraph(
+                "greenhouseManager/Resources/SeedUnlockDigraph.txt",
+                ",");
+
+        seedUnlockOrder = new Topological(
+                seedUnlockDigraph.digraph());
+
+        seedUnlockPaths = new DijkstraSP(
+                seedUnlockDigraph.digraph(), 0);
+    }
+
+    /**
+     * Creates and adds the main graphics panel.
+     */
+    private void initializeGraphicsPanel() {
+
+        graphicsPanel = new GraphicsPanel();
+
+        add(graphicsPanel, BorderLayout.CENTER);
+    }
+
+    /**
+     * Returns the greenhouse instance.
+     *
+     * @return the greenhouse
+     */
+    public static Greenhouse getGreenhouse() {
+        return greenhouse;
+    }
+
+    /**
+     * Returns the main frame instance.
+     *
+     * @return the main frame
+     */
+    public static MainFrame getMainFrame() {
+        return mainFrame;
+    }
+
+    /**
+     * Returns the graphics panel.
+     *
+     * @return the graphics panel
+     */
+    public GraphicsPanel getGraphicsPanel() {
+        return graphicsPanel;
+    }
+
+    /**
+     * Returns the seed unlock graph.
+     *
+     * @return the seed unlock graph
+     */
+    public EdgeWeightedSymbolDigraph getSeedUnlockDigraph() {
+        return seedUnlockDigraph;
+    }
+
+    /**
+     * Returns the topological ordering of seed unlocks.
+     *
+     * @return the topological ordering
+     */
+    public Topological getSeedUnlockOrder() {
+        return seedUnlockOrder;
+    }
+
+    /**
+     * Returns the shortest paths for seed unlocks.
+     *
+     * @return the shortest paths
+     */
+    public DijkstraSP getSeedUnlockPaths() {
+        return seedUnlockPaths;
+    }
+
+    /**
+     * Launches the game.
+     *
+     * @param args command-line arguments
+     */
+>>>>>>> Stashed changes
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
 
+<<<<<<< Updated upstream
             JFrame window = new JFrame("The Little Greenhouse");
 
             window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -987,4 +1196,11 @@ public class MainFrame extends JPanel {
             }
         }
     }
+=======
+            MainFrame frame = new MainFrame();
+
+            frame.setVisible(true);
+        });
+    }
+>>>>>>> Stashed changes
 }
