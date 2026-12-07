@@ -92,19 +92,19 @@ public class MainFrame extends JFrame {
                 Size.LARGE, boxGarden);
 
         Plot boxPlot3 = new Plot(
-                new int[] {(int) (width * 0.85), (int) (height * 0.2)},
+                new int[] {(int) (width * 0.87), (int) (height * 0.2)},
                 SunReceived.FULL_SUN,
                 new File("src/greenhouseManager/Resources/BoxGardenScreen/Plot3.png"),
                 Size.LARGE, boxGarden);
 
         Plot boxPlot4 = new Plot(
-                new int[] {(int) (width * 1.13), height / 7},
+                new int[] {(int) (width * 1.20), height / 8},
                 SunReceived.FULL_SUN,
                 new File("src/greenhouseManager/Resources/BoxGardenScreen/Plot4.png"),
                 Size.LARGE, boxGarden);
 
         Plot floorPot = new Plot(
-                new int[] {-155, 435},
+                new int[] {-145, 432},
                 SunReceived.FULL_SUN,
                 new File("src/greenhouseManager/Resources/BoxGardenScreen/floorPotPlot.png"),
                 Size.SMALL, boxGarden);
@@ -127,32 +127,32 @@ public class MainFrame extends JFrame {
         Garden shelvesGarden = new Garden(
                 new LinearProbingHashST<String, Plot>());
         
-        Plot purplePot1 = new Plot(new int[] {(int) (width * 1.01), (int) (height * 0.07)},
+        Plot purplePot1 = new Plot(new int[] {(int) (width * 1.015), (int) (height * 0.074)},
         		SunReceived.PARTIAL_SUN,
         		new File("src/greenhouseManager/Resources/ShelvesScreen/PurplePotPlot.png"),
         		Size.MEDIUM, shelvesGarden);
         
-        Plot brownPot1 = new Plot(new int[] {width / 5, (int) (height * 0.36)},
+        Plot brownPot1 = new Plot(new int[] {(int) (width * 1.319), (int) (height * 0.119)},
         		SunReceived.PARTIAL_SUN,
         		new File("src/greenhouseManager/Resources/ShelvesScreen/Plot2.png"),
         		Size.SMALL, shelvesGarden);
         
-        Plot brownPot2 = new Plot(new int[] {width / 5, (int) (height * 0.36)},
+        Plot brownPot2 = new Plot(new int[] {(int) (width * 1.015), (int) (height * 0.635)},
         		SunReceived.PARTIAL_SUN,
         		new File("src/greenhouseManager/Resources/ShelvesScreen/Plot3.png"),
         		Size.SMALL, shelvesGarden);
         
-        Plot purplePot2 = new Plot(new int[] {width / 5, (int) (height * 0.36)},
+        Plot purplePot2 = new Plot(new int[] {(int) (width * 1.284), (int) (height * 0.615)},
         		SunReceived.PARTIAL_SUN,
         		new File("src/greenhouseManager/Resources/ShelvesScreen/PurplePotPlot.png"),
         		Size.MEDIUM, shelvesGarden);
         
-        Plot floorPlot1 = new Plot(new int[] {width / 5, (int) (height * 0.36)},
+        Plot floorPlot1 = new Plot(new int[] {(int) (width * -0.05), (int) (height * 0.7)},
         		SunReceived.FULL_SUN,
         		new File("src/greenhouseManager/Resources/ShelvesScreen/FloorPlot1.png"),
         		Size.MEDIUM, shelvesGarden);
         
-        Plot floorPlot2 = new Plot(new int[] {width / 5, (int) (height * 0.36)},
+        Plot floorPlot2 = new Plot(new int[] {(int) (width * 0.25), (int) (height * 0.7)},
         		SunReceived.PARTIAL_SUN,
         		new File("src/greenhouseManager/Resources/ShelvesScreen/FloorPlot2.png"),
         		Size.MEDIUM, shelvesGarden);

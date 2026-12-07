@@ -80,7 +80,7 @@ public class Greenhouse {
 		currentDay++;
 		MainFrame.getGraphicsPanel().getDayCounter().setText("Day: " + currentDay);
 		for (Plant plant : allPlants) {
-			if (!plant.isMature() && plant.getPlot().getSoilWater() >= plant.getSoilWaterReq()) { // && plant.getPlot().getSunPos() == plant.getSunReqs()
+			if (!plant.isMature() && plant.getPlot().getSoilWater() >= plant.getSoilWaterReq() && plant.getPlot().getSunPos() == plant.getSunReqs()) {
 				plant.advanceGrowth();
 			}
 		}

@@ -39,9 +39,16 @@ public class Plot {
 	 * 
 	 * @param seed
 	 */
-	public void plantSeed(Seed seed) {
-		plant = seed.getPlant().clone();
-		MainFrame.getGreenhouse().getInventory().removeItem(seed, 1);
+	public boolean plantSeed(Seed seed) {
+		if (sunPos == seed.getPlant().getSunReqs()) {
+			plant = seed.getPlant().clone();
+			MainFrame.getGreenhouse().getInventory().removeItem(seed, 1);
+			return true;
+		}
+		else {
+			System.out.println("Can't plant the seed because it doesn't require the amount of sun received by this plot. This plant needs: " + seed.getPlant().getSunReqs().toString());
+			return false;
+		}
 	}
 	
 	/**

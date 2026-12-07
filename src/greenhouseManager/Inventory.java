@@ -45,9 +45,7 @@ public class Inventory {
             return;
         }
 
-        int currentAmount = getItemCount(item);
-
-        items.put(item, currentAmount + amount);
+        items.put(item, amount);
     }
 
     /**
@@ -67,7 +65,7 @@ public class Inventory {
         if (!items.contains(item)) {
             return false;
         }
-
+        
         int currentAmount = items.get(item);
 
         if (currentAmount < amount) {
