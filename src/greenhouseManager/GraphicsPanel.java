@@ -68,20 +68,20 @@ public class GraphicsPanel extends JPanel {
 	private Rectangle potPlotBounds = new Rectangle(floorPot.getX() + 210, floorPot.getY() + 200, 200, 50);
 	
 	// plots in Shelves room
-		private Plot purplePot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("PurplePot1");
-		private Plot brownPot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("BrownPot1");
-		private Plot brownPot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("BrownPot2");
-		private Plot purplePot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("PurplePot2");
-		private Plot floorPlot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot1");
-		private Plot floorPlot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot2");
+	private Plot purplePot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("PurplePot1");
+	private Plot brownPot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("BrownPot1");
+	private Plot brownPot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("BrownPot2");
+	private Plot purplePot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("PurplePot2");
+	private Plot floorPlot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot1");
+	private Plot floorPlot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot2");
 		
-		// bounds/hitboxes for each of the four plots, fitted to the plot
-		private Rectangle purplePot1Bounds = new Rectangle(purplePot1.getX() + 100, purplePot1.getY() + 100, 400, 300);
-		private Rectangle brownPot1Bounds = new Rectangle(brownPot1.getX() + 180, brownPot1.getY() + 120, 320, 300);
-		private Rectangle brownPot2Bounds = new Rectangle(brownPot2.getX() + 200, brownPot2.getY() + 120, 290, 280);
-		private Rectangle purplePot2Bounds = new Rectangle(purplePot2.getX() + 200, purplePot2.getY() + 140, 290, 220);
-		private Rectangle floorPlot1Bounds = new Rectangle(floorPlot1.getX() + 100, floorPlot1.getY() + 100, 400, 300);
-		private Rectangle floorPlot2Bounds = new Rectangle(floorPlot2.getX() + 200, floorPot.getY() + 100, 400, 300);
+	// bounds/hitboxes for each of the four plots, fitted to the plot
+	private Rectangle purplePot1Bounds = new Rectangle(purplePot1.getX() + 100, purplePot1.getY() + 100, 400, 300);
+	private Rectangle brownPot1Bounds = new Rectangle(brownPot1.getX() + 180, brownPot1.getY() + 120, 320, 300);
+	private Rectangle brownPot2Bounds = new Rectangle(brownPot2.getX() + 200, brownPot2.getY() + 120, 290, 280);
+	private Rectangle purplePot2Bounds = new Rectangle(purplePot2.getX() + 200, purplePot2.getY() + 140, 290, 220);
+	private Rectangle floorPlot1Bounds = new Rectangle(floorPlot1.getX() + 100, floorPlot1.getY() + 100, 400, 300);
+	private Rectangle floorPlot2Bounds = new Rectangle(floorPlot2.getX() + 200, floorPot.getY() + 100, 400, 300);
 		
 	public GraphicsPanel() {
 		setLayout(new BorderLayout(5, 5));
@@ -236,20 +236,18 @@ public class GraphicsPanel extends JPanel {
 
 	public GraphicsPanel(LayoutManager layout) {
 		super(layout);
-		// TODO Auto-generated constructor stub
 	}
 
 	public GraphicsPanel(boolean isDoubleBuffered) {
 		super(isDoubleBuffered);
-		// TODO Auto-generated constructor stub
 	}
 
 	public GraphicsPanel(LayoutManager layout, boolean isDoubleBuffered) {
 		super(layout, isDoubleBuffered);
-		// TODO Auto-generated constructor stub
 	}
 
 	/**
+	 * Returns the graphics object, for use in methods of GraphicsPanel other than paintComponent.
 	 * @return the graphics
 	 */
 	public Graphics2D getGraphicsObj() {
@@ -292,15 +290,6 @@ public class GraphicsPanel extends JPanel {
 	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\ShelvesScreen\\foreground.png"));
 	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	
-    		// for showing hitboxes
-	    	g2.drawRect(purplePot1Bounds.x, purplePot1Bounds.y, purplePot1Bounds.width, purplePot1Bounds.height);
-			g2.drawRect(brownPot1Bounds.x, brownPot1Bounds.y, brownPot1Bounds.width, brownPot1Bounds.height);
-			g2.drawRect(brownPot2Bounds.x, brownPot2Bounds.y, brownPot2Bounds.width, brownPot2Bounds.height);
-			g2.drawRect(purplePot2Bounds.x, purplePot2Bounds.y, purplePot2Bounds.width, purplePot2Bounds.height);
-			g2.drawRect(floorPlot1Bounds.x, floorPlot1Bounds.y, floorPlot1Bounds.width, floorPlot1Bounds.height);
-			g2.drawRect(floorPlot2Bounds.x, floorPlot2Bounds.y, floorPlot2Bounds.width, floorPlot2Bounds.height);
-			
-	    	
 	    	drawPlot(g2, purplePot1, "ShelvesScreen", "PurplePotPlot", -20, -80, -20, -250);
 	    	drawPlot(g2, brownPot1, "ShelvesScreen", "BrownPotPlot", -20, -85, -20, -250);
 	    	drawPlot(g2, purplePot2, "ShelvesScreen", "PurplePotPlot", -20, -85, -20, -250);
@@ -318,6 +307,7 @@ public class GraphicsPanel extends JPanel {
 	}
 
 	/**
+	 * Draws a plot, taking into account its water saturation and the state of its plant, if any.
 	 * 
 	 * @param g2
 	 * @param plot
@@ -390,6 +380,7 @@ public class GraphicsPanel extends JPanel {
 	}
 
 	/**
+	 * Returns the filename that should be used based on the water saturation of the plot.
 	 * 
 	 * @param soilWater
 	 * @param screenFolder
@@ -423,7 +414,7 @@ public class GraphicsPanel extends JPanel {
 	}
 	
 	/**
-	 * 
+	 * Plants a seed in the plot or harvests the plot, depending on its state.
 	 * @param plot
 	 * @param currentSeed
 	 */
