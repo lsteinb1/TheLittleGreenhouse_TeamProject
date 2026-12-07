@@ -26,8 +26,19 @@ public abstract class Item implements Comparable<Item>, Cloneable {
 	}
 
 	@Override
-	public int compareTo(Item o) {
-		return sellPrice - o.getSellPrice();
+	public int compareTo(Item other) {
+	    if (other == null) {
+	        return 1;
+	    }
+
+	    int classComparison = this.getClass().getName()
+	        .compareTo(other.getClass().getName());
+
+	    if (classComparison != 0) {
+	        return classComparison;
+	    }
+
+	    return this.getName().compareToIgnoreCase(other.getName());
 	}
 
 	/**

@@ -367,6 +367,7 @@ public class GraphicsPanel extends JPanel {
 		}
 		else if (plot.getPlant().isMature()) {
 			plot.harvest(MainFrame.getGreenhouse().getInventory(), 1);
+			/*
 			plot.getPlant().setGrowthStage(GrowthStage.PLANT);
 			if (plot.getPlant().getClass() == Produce.class) {
 				((Produce) plot.getPlant()).setGrowthStageNum(((Produce) plot.getPlant()).getGrowthStageNum() - 1);
@@ -374,6 +375,8 @@ public class GraphicsPanel extends JPanel {
 			else if (plot.getPlant().getClass() == Flower.class) {
 				((Flower) plot.getPlant()).setGrowthStageNum(((Flower) plot.getPlant()).getGrowthStageNum() - 1);
 			}
+			*/
+			plot.removePlant();
 		}
 	}
 	
@@ -474,14 +477,17 @@ private void initializeInventory() {
     inventory.addItem(Greenhouse.getPlantTypes().get("Basil").clone(), 2);
     inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").clone(), 1);
     inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").getSeed(), 3);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Basil").getSeed(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Mint").getSeed(), 2);
     
+    /*
+    inventory.addItem(Greenhouse.getPlantTypes().get("Basil").getSeed(), 2);
     inventory.addItem(Greenhouse.getPlantTypes().get("Hydrangea").getSeed().clone(), 2);
     inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").getSeed().clone(), 2);
     inventory.addItem(Greenhouse.getPlantTypes().get("Blackberry").getSeed().clone(), 2);
     inventory.addItem(Greenhouse.getPlantTypes().get("Carrot").getSeed().clone(), 2);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Mint").getSeed().clone(), 2);
+    
     inventory.addItem(Greenhouse.getPlantTypes().get("Sunflower").getSeed().clone(), 2);
+    */
     
 
     plantPrices.put("Tomato", 15);
@@ -706,8 +712,16 @@ private void initializeInventory() {
 		    if ((activeSeedSelling.get(plantName.split(" ")[0]) != null) && (activeSeedSelling.get(plantName.split(" ")[0]) == false)) {
 		    	seedButton.setEnabled(false);
 		    }
-		    else {
+		    else if ((activeSeedSelling.get(plantName.split(" ")[0]) != null)) {
 		    	seedButton.setEnabled(true);
+		    }
+		    else {
+		    	if (plantName == "Tomato" || plantName == "Tomato Seed") {
+		    		seedButton.setEnabled(true);
+		    	}
+		    	else {
+		    		seedButton.setEnabled(false);
+		    	}
 		    }
 		}
 	}
@@ -730,9 +744,10 @@ private void initializeInventory() {
             	if (plantName == "Tomato") { // special case for starting seed
             		activeSeedSelling.put(plantName, true);
             	}
-            	else {
-            		activeSeedSelling.put(plantName, false);
+            	else if (unlockedPlantEdge != null) {
+            		activeSeedSelling.put(symGraph.nameOf(unlockedPlantEdge.to()), false);
             	}
+
             }
         }
         
@@ -823,12 +838,7 @@ private void initializeInventory() {
         money -= price;
 
         // Add the purchased seed to inventory
-        if (greenhouse.getInventory().containsItem(seed)) {
-        	greenhouse.getInventory().addItem(seed, greenhouse.getInventory().getItemCount(seed) + 1);
-        }
-        else {
-        	greenhouse.getInventory().addItem(seed, 1);
-        }
+        greenhouse.getInventory().addItem(seed, 1);
 
         // Refresh the interface
         updateInventory();
@@ -855,7 +865,7 @@ private void initializeInventory() {
         for (Item item : inventory.getItems().keys()) { //String itemName : inventory.keySet()
         	String itemName = item.getName();
         	
-            if (slot >= 9) {
+            if (slot >= 15) {
                 break;
             }
 
@@ -921,7 +931,7 @@ private void initializeInventory() {
         }
 
         // Fill remaining slots
-        while (slot < 10) {
+        while (slot < 16) {
 
             JButton emptySlot = new JButton();
 

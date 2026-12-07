@@ -41,6 +41,14 @@ public class Plot {
 	 */
 	public void plantSeed(Seed seed) {
 		plant = seed.getPlant().clone();
+		MainFrame.getGreenhouse().getInventory().removeItem(seed, 1);
+	}
+	
+	/**
+	 * 
+	 */
+	public void removePlant() {
+		plant = null;
 	}
 	
 	/**
@@ -65,12 +73,8 @@ public class Plot {
 	 * 
 	 */
 	public int harvest(Inventory inventory, int amount) {
-		if (inventory.containsItem(plant)) {
-			inventory.addItem(plant, inventory.getItemCount(plant) + amount); // increments the count of plant by amount
-		}
-		else {
-			inventory.addItem(plant, amount);
-		}
+		inventory.addItem(plant, amount);
+		
 		return amount;
 	}
 	
