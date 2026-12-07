@@ -36,7 +36,7 @@ public class Plot {
 	}
 	
 	/**
-	 * 
+	 * Tries to plant a seed and associate the plot with its plant.
 	 * @param seed
 	 */
 	public boolean plantSeed(Seed seed) {
@@ -52,14 +52,14 @@ public class Plot {
 	}
 	
 	/**
-	 * 
+	 * Removes the plant in the plot.
 	 */
 	public void removePlant() {
 		plant = null;
 	}
 	
 	/**
-	 * 
+	 * Waters the soil in the plot, increasing its water saturation.
 	 */
 	public void water() {
 		if (soilWater < 1) {
@@ -68,7 +68,7 @@ public class Plot {
 	}
 	
 	/**
-	 * 
+	 * Decreases the amount of water in the plot's soil.
 	 */
 	public void decreaseWater() {
 		if (soilWater > 0.24) {
@@ -77,7 +77,8 @@ public class Plot {
 	}
 	
 	/**
-	 * 
+	 * Harvests the plant in the plot and gives the player the corresponding item(s).
+	 * @return amount
 	 */
 	public int harvest(Inventory inventory, int amount) {
 		inventory.addItem(plant, amount);
@@ -86,7 +87,7 @@ public class Plot {
 	}
 	
 	/**
-	 * 
+	 * Checks if the plot has a Plant.
 	 */
 	public boolean isEmpty() {
 		return plant == null;
