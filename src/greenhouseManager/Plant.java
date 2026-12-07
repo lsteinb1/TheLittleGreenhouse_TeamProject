@@ -3,48 +3,47 @@ package greenhouseManager;
 import edu.princeton.cs.algs4.SymbolDigraph;
 
 /**
- * TODO
+ * An item that can be watered, grown, and harvested.
+ * 
+ * @author Lydia
  */
-public abstract class Plant extends Item {
-	private double soilWater;
+public abstract class Plant extends Item implements Cloneable {
 	private SymbolDigraph growingReqGraph;
 	private WateringReqs wateringReqs;
 	private SunReceived sunReqs;
 	private Size size;
-	private GrowthStage growthStage;
+	private GrowthStage growthStage = GrowthStage.UNPLANTED;
+	private Seed seed;
+	private int count;
+	private int dayPlanted;
+	private Plot plot;
 	
 	/**
 	 * Initializes parameters for classes inheriting Plant.
 	 * 
-	 * @param name
-	 * @param color
-	 * @param sellPrice
-	 * @param soilWater
-	 * @param plantingReqGraph
-	 * @param growingRedGraph
+	 * @param soilWater - The amount of water in the soil of the plant.
+	 * @param plantingReqGraph - A graph outlining the requirements for planting.
+	 * @param growingRedGraph - A graph outlining the requirements for growing.
 	 * @param wateringReqs
 	 * @param sunReqs
 	 * @param size
 	 */
-	public Plant(double soilWater, SymbolDigraph growingReqGraph,
-			WateringReqs wateringReqs, SunReceived sunReqs, Size size, GrowthStage growthStage) {
-		super();
-		this.soilWater = soilWater;
-		this.growingReqGraph = growingReqGraph;
+	public Plant(String name, int sellPrice, WateringReqs wateringReqs,
+			SunReceived sunReqs, Size size) {
+		super(name, sellPrice);
 		this.wateringReqs = wateringReqs;
 		this.sunReqs = sunReqs;
 		this.size = size;
-		this.growthStage = growthStage;
 	}
 
 	/**
-	 * TODO
+	 * Advances the growth stage of the plant.
 	 */
 	public abstract void advanceGrowth();
 	
 	/**
-	 * TODO
-	 * @return
+	 * Returns whether the plant is mature and ready for harvesting.
+	 * @return isMature
 	 */
 	public abstract boolean isMature();
 
@@ -52,28 +51,14 @@ public abstract class Plant extends Item {
 	 * @return the name
 	 */
 	public String getName() {
-		return name;
-	}
-
-	/**
-	 * @return the color
-	 */
-	public String getColor() {
-		return color;
+		return super.getName();
 	}
 
 	/**
 	 * @return the sellPrice
 	 */
 	public int getSellPrice() {
-		return sellPrice;
-	}
-
-	/**
-	 * @return the soilWater
-	 */
-	public double getSoilWater() {
-		return soilWater;
+		return super.getSellPrice();
 	}
 
 	/**
@@ -84,10 +69,35 @@ public abstract class Plant extends Item {
 	}
 
 	/**
-	 * @return the wateringReqs
+	 * Returns the plant's watering requirements.
+	 * @return the wateringReqs enum value
 	 */
 	public WateringReqs getWateringReqs() {
 		return wateringReqs;
+	}
+	
+	/**
+	 * @return the required amount of soil water for the plant to grow
+	 */
+	public double getSoilWaterReq() {
+		double soilWaterReq;
+		
+		switch(wateringReqs) {
+			case WateringReqs.HIGH_WATER_NEED:
+				soilWaterReq = 0.75;
+				break;
+			case WateringReqs.MED_WATER_NEED:
+				soilWaterReq = 0.50;
+				break;
+			case WateringReqs.LOW_WATER_NEED:
+				soilWaterReq = 0.25;
+				break;
+			default:
+				soilWaterReq = 0.25;
+				break;
+		}
+		
+		return soilWaterReq;
 	}
 
 	/**
@@ -109,5 +119,96 @@ public abstract class Plant extends Item {
 	 */
 	public GrowthStage getGrowthStage() {
 		return growthStage;
+	}
+
+	/**
+	 * @return the seed
+	 */
+	public Seed getSeed() {
+		return seed;
+	}
+
+	/**
+	 * @param seed the seed to set
+	 */
+	public void setSeed(Seed seed) {
+		this.seed = seed;
+	}
+
+	/**
+	 * @return the count
+	 */
+	public int getCount() {
+		return count;
+	}
+
+	/**
+	 * @param count the count to set
+	 */
+	public void setCount(int count) {
+		this.count = count;
+	}
+
+	/**
+	 * @param growthStage the growthStage to set
+	 */
+	public void setGrowthStage(GrowthStage growthStage) {
+		this.growthStage = growthStage;
+	}
+
+	@Override
+	protected abstract Plant clone();
+
+	/**
+	 * Checks if the two Plants are instances of the same Plant
+	 * 
+	 * @param plant
+	 * @return
+	 */
+	public boolean equals(Plant plant) {
+		if (this.getClass() == plant.getClass()) {
+			if(this.getName() == plant.getName()) {
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
+		else {
+			return false;
+		}
+	}
+
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	/**
+	 * @return the dayPlanted
+	 */
+	public int getDayPlanted() {
+		return dayPlanted;
+	}
+
+	/**
+	 * @param dayPlanted the dayPlanted to set
+	 */
+	public void setDayPlanted(int dayPlanted) {
+		this.dayPlanted = dayPlanted;
+	}
+
+	/**
+	 * @return the plot
+	 */
+	public Plot getPlot() {
+		return plot;
+	}
+
+	/**
+	 * @param plot the plot to set
+	 */
+	public void setPlot(Plot plot) {
+		this.plot = plot;
 	}
 }

@@ -1,32 +1,102 @@
 package greenhouseManager;
 
+import java.io.File;
+
 /**
- * TODO
+ * A single plot of soil that can be used to grow one Plant.
+ * 
+ * @author Lydia
  */
 public class Plot {
-	private int[] location;
+	private int[] location = new int[2];
 	private Plant plant;
 	private boolean isWatered;
-	private int growthDays;
+	private SunReceived sunPos;
+	private File sprite;
+	private Size size;
+	private double soilWater;
+	private Garden garden;
 	
 	/**
 	 * @param location
-	 * @param plant
-	 * @param isWatered
 	 * @param growthDays
+	 * @param sunPos
+	 * @param sprite
+	 * @param size
+	 * 
 	 */
-	public Plot(int[] location, Plant plant, boolean isWatered, int growthDays) {
+	public Plot(int[] location, SunReceived sunPos, File sprite, Size size, Garden garden) {
 		this.location = location;
-		this.plant = plant;
-		this.isWatered = isWatered;
-		this.growthDays = growthDays;
+		this.sunPos = sunPos;
+		this.sprite = sprite;
+		this.size = size;
+		this.soilWater = 0.0;
+		this.isWatered = soilWater > 0.0;
+		this.garden = garden;
+	}
+	
+	/**
+	 * 
+	 * @param seed
+	 */
+	public void plantSeed(Seed seed) {
+		plant = seed.getPlant().clone();
+		MainFrame.getGreenhouse().getInventory().removeItem(seed, 1);
+	}
+	
+	/**
+	 * 
+	 */
+	public void removePlant() {
+		plant = null;
+	}
+	
+	/**
+	 * 
+	 */
+	public void water() {
+		if (soilWater < 1) {
+			soilWater += 0.25;
+		}
+	}
+	
+	/**
+	 * 
+	 */
+	public void decreaseWater() {
+		if (soilWater > 0.24) {
+			soilWater -= 0.25;
+		}
+	}
+	
+	/**
+	 * 
+	 */
+	public int harvest(Inventory inventory, int amount) {
+		inventory.addItem(plant, amount);
+		
+		return amount;
+	}
+	
+	/**
+	 * 
+	 */
+	public boolean isEmpty() {
+		return plant == null;
 	}
 
 	/**
-	 * @return the location
+	 * @return the x value of location (the zeroth value)
 	 */
-	public int[] getLocation() {
-		return location;
+	public int getX() {
+		return location[0];
+	}
+	
+	/**
+	 * @return the y value of location (the first value)
+	 */
+	public int getY() {
+		return location[1];
 	}
 
 	/**
@@ -44,9 +114,45 @@ public class Plot {
 	}
 
 	/**
-	 * @return the growthDays
+	 * @return the sunPos
 	 */
-	public int getGrowthDays() {
-		return growthDays;
+	public SunReceived getSunPos() {
+		return sunPos;
+	}
+
+	/**
+	 * @return the sprite
+	 */
+	public File getSprite() {
+		return sprite;
+	}
+
+	/**
+	 * @return the size
+	 */
+	public Size getSize() {
+		return size;
+	}
+
+	/**
+	 * @return the soilWater
+	 */
+	public double getSoilWater() {
+		return soilWater;
+	}
+
+	/**
+	 * @param location the location to set
+	 */
+	public void setLocation(int x, int y) {
+		this.location[0] = x;
+		this.location[1] = y;
+	}
+
+	/**
+	 * @return the garden
+	 */
+	public Garden getGarden() {
+		return garden;
 	}
 }
