@@ -76,12 +76,12 @@ public class GraphicsPanel extends JPanel {
 		private Plot floorPlot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot2");
 		
 		// bounds/hitboxes for each of the four plots, fitted to the plot
-		private Rectangle purplePot1Bounds = new Rectangle(purplePot1.getX() + 120, purplePot1.getY() + 120, 400, 300);
+		private Rectangle purplePot1Bounds = new Rectangle(purplePot1.getX() + 100, purplePot1.getY() + 100, 400, 300);
 		private Rectangle brownPot1Bounds = new Rectangle(brownPot1.getX() + 180, brownPot1.getY() + 120, 320, 300);
 		private Rectangle brownPot2Bounds = new Rectangle(brownPot2.getX() + 200, brownPot2.getY() + 120, 290, 280);
 		private Rectangle purplePot2Bounds = new Rectangle(purplePot2.getX() + 200, purplePot2.getY() + 140, 290, 220);
-		private Rectangle floorPlot1Bounds = new Rectangle(floorPlot1.getX() + 210, floorPlot1.getY() + 200, 200, 50);
-		private Rectangle floorPlot2Bounds = new Rectangle(floorPlot2.getX() + 210, floorPot.getY() + 200, 200, 50);
+		private Rectangle floorPlot1Bounds = new Rectangle(floorPlot1.getX() + 100, floorPlot1.getY() + 100, 400, 300);
+		private Rectangle floorPlot2Bounds = new Rectangle(floorPlot2.getX() + 200, floorPot.getY() + 100, 400, 300);
 		
 	public GraphicsPanel() {
 		setLayout(new BorderLayout(5, 5));
@@ -116,48 +116,105 @@ public class GraphicsPanel extends JPanel {
             	// on left click
             	if(e.getButton() == MouseEvent.BUTTON1) {
             		// if the mouse is left clicked within the bounds of the plot's location and a rectangle starting from it
-        			if (plot1Bounds.contains(clicked)) {
-        				plot1.water();
-        				repaint();
-        			}
-        			else if (plot2Bounds.contains(clicked)) {
-        				plot2.water();
-        				repaint();
-        			}
-        			else if (plot3Bounds.contains(clicked)) {
-        				plot3.water();
-        				repaint();
-        			}
-        			else if (plot4Bounds.contains(clicked)) {
-        				plot4.water();
-        				repaint();
-        			}
-        			else if (potPlotBounds.contains(clicked)) {
-        				floorPot.water();
-        				repaint();
-        			}
+            		if (currentScene == 1) {
+            			if (plot1Bounds.contains(clicked)) {
+            				plot1.water();
+            				repaint();
+            			}
+            			else if (plot2Bounds.contains(clicked)) {
+            				plot2.water();
+            				repaint();
+            			}
+            			else if (plot3Bounds.contains(clicked)) {
+            				plot3.water();
+            				repaint();
+            			}
+            			else if (plot4Bounds.contains(clicked)) {
+            				plot4.water();
+            				repaint();
+            			}
+            			else if (potPlotBounds.contains(clicked)) {
+            				floorPot.water();
+            				repaint();
+            			}
+            		}
+            		else if (currentScene == 2) {
+            			if (purplePot1Bounds.contains(clicked)) {
+            				purplePot1.water();
+            				repaint();
+            			}
+            			else if (purplePot2Bounds.contains(clicked)) {
+            				purplePot2.water();
+            				repaint();
+            			}
+            			else if (brownPot1Bounds.contains(clicked)) {
+            				brownPot1.water();
+            				repaint();
+            			}
+            			else if (brownPot2Bounds.contains(clicked)) {
+            				brownPot2.water();
+            				repaint();
+            			}
+            			else if (floorPlot1Bounds.contains(clicked)) {
+            				floorPlot1.water();
+            				repaint();
+            			}
+            			else if (floorPlot2Bounds.contains(clicked)) {
+            				floorPlot2.water();
+            				repaint();
+            			}
+            		}
+        			
             	}
             	else if (e.getButton() == MouseEvent.BUTTON3) { // on right click
-            		if (plot1Bounds.contains(clicked)) {
-            			plantOrHarvest(plot1, currentSeed);
-        				repaint();
-        			}
-        			else if (plot2Bounds.contains(clicked)) {
-        				plantOrHarvest(plot2, currentSeed);
-        				repaint();
-        			}
-        			else if (plot3Bounds.contains(clicked)) {
-        				plantOrHarvest(plot3, currentSeed);
-        				repaint();
-        			}
-        			else if (plot4Bounds.contains(clicked)) {
-        				plantOrHarvest(plot4, currentSeed);
-        				repaint();
-        			}
-        			else if (potPlotBounds.contains(clicked)) {
-        				plantOrHarvest(floorPot, currentSeed);
-        				repaint();
-        			}
+            		if (currentScene == 1) {
+            			if (plot1Bounds.contains(clicked)) {
+                			plantOrHarvest(plot1, currentSeed);
+            				repaint();
+            			}
+            			else if (plot2Bounds.contains(clicked)) {
+            				plantOrHarvest(plot2, currentSeed);
+            				repaint();
+            			}
+            			else if (plot3Bounds.contains(clicked)) {
+            				plantOrHarvest(plot3, currentSeed);
+            				repaint();
+            			}
+            			else if (plot4Bounds.contains(clicked)) {
+            				plantOrHarvest(plot4, currentSeed);
+            				repaint();
+            			}
+            			else if (potPlotBounds.contains(clicked)) {
+            				plantOrHarvest(floorPot, currentSeed);
+            				repaint();
+            			}
+            		}
+            		else if (currentScene == 2) {
+            			if (purplePot1Bounds.contains(clicked)) {
+            				plantOrHarvest(purplePot1, currentSeed);
+            				repaint();
+            			}
+            			else if (brownPot1Bounds.contains(clicked)) {
+            				plantOrHarvest(brownPot1, currentSeed);
+            				repaint();
+            			}
+            			else if (purplePot2Bounds.contains(clicked)) {
+            				plantOrHarvest(purplePot2, currentSeed);
+            				repaint();
+            			}
+            			else if (brownPot2Bounds.contains(clicked)) {
+            				plantOrHarvest(brownPot2, currentSeed);
+            				repaint();
+            			}
+            			else if (floorPlot1Bounds.contains(clicked)) {
+            				plantOrHarvest(floorPlot1, currentSeed);
+            				repaint();
+            			}
+            			else if (floorPlot2Bounds.contains(clicked)) {
+            				plantOrHarvest(floorPlot2, currentSeed);
+            				repaint();
+            			}
+            		}
             	}
             }
 			
@@ -235,7 +292,21 @@ public class GraphicsPanel extends JPanel {
 	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\ShelvesScreen\\foreground.png"));
 	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	
-	    	drawPlot(g2, purplePot1, "ShelvesScreen", "PurplePotPlot", -40, -80, -20, -250);
+    		// for showing hitboxes
+	    	g2.drawRect(purplePot1Bounds.x, purplePot1Bounds.y, purplePot1Bounds.width, purplePot1Bounds.height);
+			g2.drawRect(brownPot1Bounds.x, brownPot1Bounds.y, brownPot1Bounds.width, brownPot1Bounds.height);
+			g2.drawRect(brownPot2Bounds.x, brownPot2Bounds.y, brownPot2Bounds.width, brownPot2Bounds.height);
+			g2.drawRect(purplePot2Bounds.x, purplePot2Bounds.y, purplePot2Bounds.width, purplePot2Bounds.height);
+			g2.drawRect(floorPlot1Bounds.x, floorPlot1Bounds.y, floorPlot1Bounds.width, floorPlot1Bounds.height);
+			g2.drawRect(floorPlot2Bounds.x, floorPlot2Bounds.y, floorPlot2Bounds.width, floorPlot2Bounds.height);
+			
+	    	
+	    	drawPlot(g2, purplePot1, "ShelvesScreen", "PurplePotPlot", -20, -80, -20, -250);
+	    	drawPlot(g2, brownPot1, "ShelvesScreen", "BrownPotPlot", -20, -85, -20, -250);
+	    	drawPlot(g2, purplePot2, "ShelvesScreen", "PurplePotPlot", -20, -85, -20, -250);
+	    	drawPlot(g2, brownPot2, "ShelvesScreen", "BrownPotPlot", -20, -85, -20, -250);
+	    	drawPlot(g2, floorPlot1, "ShelvesScreen", "FloorPlot1", -20, -85, -20, -250);
+	    	drawPlot(g2, floorPlot2, "ShelvesScreen", "FloorPlot2", -20, -85, -20, -250);
 	    }
 	    // Table Screen
 	    else if (currentScene == 3) {
@@ -361,12 +432,16 @@ public class GraphicsPanel extends JPanel {
 			return;
 		}
 		if(plot.getPlant() == null) {
-			plot.plantSeed(currentSeed);
-			MainFrame.getGreenhouse().addPlant(plot.getPlant(), plot);
-			plot.getPlant().setDayPlanted(MainFrame.getGreenhouse().getCurrentDay());
+			boolean planted = plot.plantSeed(currentSeed);
+			if (planted) {
+				MainFrame.getGreenhouse().addPlant(plot.getPlant(), plot);
+				plot.getPlant().setDayPlanted(MainFrame.getGreenhouse().getCurrentDay());
+			}
 		}
 		else if (plot.getPlant().isMature()) {
-			plot.harvest(MainFrame.getGreenhouse().getInventory(), 1);
+			plot.harvest(MainFrame.getGreenhouse().getInventory(), 3);
+			updateInventory();
+			// code being saved for eventually implementing plants that continue to produce versus one-time harvests
 			/*
 			plot.getPlant().setGrowthStage(GrowthStage.PLANT);
 			if (plot.getPlant().getClass() == Produce.class) {
@@ -377,6 +452,7 @@ public class GraphicsPanel extends JPanel {
 			}
 			*/
 			plot.removePlant();
+			repaint();
 		}
 	}
 	
@@ -472,12 +548,16 @@ public class GraphicsPanel extends JPanel {
     LinearProbingHashST<String, JButton> seedButtons = new LinearProbingHashST<>();
 
 private void initializeInventory() {
+	
+	inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").getSeed(), 3);
 
+	/*
     inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").clone(), 3);
     inventory.addItem(Greenhouse.getPlantTypes().get("Basil").clone(), 2);
     inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").clone(), 1);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").getSeed(), 3);
+    
     inventory.addItem(Greenhouse.getPlantTypes().get("Mint").getSeed(), 2);
+    */
     
     /*
     inventory.addItem(Greenhouse.getPlantTypes().get("Basil").getSeed(), 2);
