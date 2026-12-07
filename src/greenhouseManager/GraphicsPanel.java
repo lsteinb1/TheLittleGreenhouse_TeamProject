@@ -281,7 +281,7 @@ public class GraphicsPanel extends JPanel {
 	    	drawPlot(g2, plot2, "BoxGardenScreen", "Plot2", -40, -80, -20, -260);
 	    	drawPlot(g2, plot3, "BoxGardenScreen", "Plot3", -40, -80, -20, -270);
 	    	drawPlot(g2, plot4, "BoxGardenScreen", "Plot2", -40, -80, -20, -280);
-	    	drawPlot(g2, floorPot, "BoxGardenScreen", "PotPlot", 100, -80, -25, -290);
+	    	drawPlot(g2, floorPot, "BoxGardenScreen", "PotPlot", -20, -88, -25, -290);
 	    }
 	   // Shelves Screen
 	    else if (currentScene == 2) {
@@ -541,25 +541,8 @@ public class GraphicsPanel extends JPanel {
 private void initializeInventory() {
 	
 	inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").getSeed(), 3);
-
-	/*
-    inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").clone(), 3);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Basil").clone(), 2);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").clone(), 1);
-    
-    inventory.addItem(Greenhouse.getPlantTypes().get("Mint").getSeed(), 2);
-    */
-    
-    /*
-    inventory.addItem(Greenhouse.getPlantTypes().get("Basil").getSeed(), 2);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Hydrangea").getSeed().clone(), 2);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").getSeed().clone(), 2);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Blackberry").getSeed().clone(), 2);
-    inventory.addItem(Greenhouse.getPlantTypes().get("Carrot").getSeed().clone(), 2);
-    
-    inventory.addItem(Greenhouse.getPlantTypes().get("Sunflower").getSeed().clone(), 2);
-    */
-    
+	inventory.addItem(Greenhouse.getPlantTypes().get("Basil").getSeed(), 3);
+	inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").getSeed(), 3);
 
     plantPrices.put("Tomato", 15);
     plantPrices.put("Basil", 10);
@@ -569,17 +552,6 @@ private void initializeInventory() {
     plantPrices.put("Carrot", 13);
     plantPrices.put("Mint", 10);
     plantPrices.put("Sunflower", 20);
-    
-    /*
-    seedPrices.put("Tomato Seed", 10);
-    seedPrices.put("Basil Seed", 8);
-    seedPrices.put("Strawberry Seed", 20);
-    seedPrices.put("Hydrangea Seed", 15);
-    seedPrices.put("Blackberry Seed", 20);
-    seedPrices.put("Carrot Seed", 8);
-    seedPrices.put("Mint Seed", 8);
-    seedPrices.put("Sunflower Seed", 18);
-    */
 
     plantIcons.put("Tomato","/greenhouseManager/Resources/items/tomato.png");
     plantIcons.put("Basil","/greenhouseManager/Resources/items/basil.png");
@@ -787,7 +759,7 @@ private void initializeInventory() {
 		    	seedButton.setEnabled(true);
 		    }
 		    else {
-		    	if (plantName == "Tomato" || plantName == "Tomato Seed") {
+		    	if (plantName == "Tomato Seed" || plantName == "Basil Seed" || plantName == "Strawberry Seed") {
 		    		seedButton.setEnabled(true);
 		    	}
 		    	else {
