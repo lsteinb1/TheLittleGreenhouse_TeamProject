@@ -100,6 +100,27 @@ public class EdgeWeightedSymbolDigraph {
     public EdgeWeightedDigraph digraph() {
         return digraph;
     }
+    
+    /**
+     * Returns the single adjacent DirectedEdge for a given digraph.adj() iterable, if there is only one.
+     * @return
+     */
+    public DirectedEdge singleAdj(int v) {
+    	int iterations = 0;
+    	DirectedEdge adj = null;
+    	
+    	for (DirectedEdge edge : digraph.adj(v)) {
+    		adj = edge;
+    		iterations++;
+    	}
+    	
+    	if (iterations == 1) { // if there was a single iteration, and thus a single adjacent DirectedEdge
+    		return adj;
+    	}
+    	else {
+    		return null;
+    	}
+    }
 
     // throw an IllegalArgumentException unless {@code 0 <= v < V}
     private void validateVertex(int v) {

@@ -7,6 +7,7 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.LayoutManager;
 import java.awt.Point;
@@ -33,8 +34,12 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.TransferHandler;
+
+import edu.princeton.cs.algs4.DirectedEdge;
+import edu.princeton.cs.algs4.LinearProbingHashST;
 
 /**
  * Sets up and draws all the graphics for the game.
@@ -62,6 +67,22 @@ public class GraphicsPanel extends JPanel {
 	private Rectangle plot4Bounds = new Rectangle(plot4.getX() + 200, plot4.getY() + 140, 290, 220);
 	private Rectangle potPlotBounds = new Rectangle(floorPot.getX() + 210, floorPot.getY() + 200, 200, 50);
 	
+	// plots in Shelves room
+		private Plot purplePot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("PurplePot1");
+		private Plot brownPot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("BrownPot1");
+		private Plot brownPot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("BrownPot2");
+		private Plot purplePot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("PurplePot2");
+		private Plot floorPlot1 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot1");
+		private Plot floorPlot2 = MainFrame.getGreenhouse().getGardens().get("ShelvesGarden").getPlots().get("FloorPlot2");
+		
+		// bounds/hitboxes for each of the four plots, fitted to the plot
+		private Rectangle purplePot1Bounds = new Rectangle(purplePot1.getX() + 120, purplePot1.getY() + 120, 400, 300);
+		private Rectangle brownPot1Bounds = new Rectangle(brownPot1.getX() + 180, brownPot1.getY() + 120, 320, 300);
+		private Rectangle brownPot2Bounds = new Rectangle(brownPot2.getX() + 200, brownPot2.getY() + 120, 290, 280);
+		private Rectangle purplePot2Bounds = new Rectangle(purplePot2.getX() + 200, purplePot2.getY() + 140, 290, 220);
+		private Rectangle floorPlot1Bounds = new Rectangle(floorPlot1.getX() + 210, floorPlot1.getY() + 200, 200, 50);
+		private Rectangle floorPlot2Bounds = new Rectangle(floorPlot2.getX() + 210, floorPot.getY() + 200, 200, 50);
+		
 	public GraphicsPanel() {
 		setLayout(new BorderLayout(5, 5));
         setBackground(new Color(230, 235, 220));
@@ -70,7 +91,12 @@ public class GraphicsPanel extends JPanel {
         createHeader();
         createScene();
         createNavigation();
-        createInventory();
+        //createInventory();
+
+        initializeSeedPrices();
+
+        createInventoryBar();
+        createSeedShop();
 
         updateScene();
         
@@ -113,23 +139,23 @@ public class GraphicsPanel extends JPanel {
             	}
             	else if (e.getButton() == MouseEvent.BUTTON3) { // on right click
             		if (plot1Bounds.contains(clicked)) {
-            			plantProgression(plot1, currentSeed);
+            			plantOrHarvest(plot1, currentSeed);
         				repaint();
         			}
         			else if (plot2Bounds.contains(clicked)) {
-        				plantProgression(plot2, currentSeed);
+        				plantOrHarvest(plot2, currentSeed);
         				repaint();
         			}
         			else if (plot3Bounds.contains(clicked)) {
-        				plantProgression(plot3, currentSeed);
+        				plantOrHarvest(plot3, currentSeed);
         				repaint();
         			}
         			else if (plot4Bounds.contains(clicked)) {
-        				plantProgression(plot4, currentSeed);
+        				plantOrHarvest(plot4, currentSeed);
         				repaint();
         			}
         			else if (potPlotBounds.contains(clicked)) {
-        				plantProgression(floorPot, currentSeed);
+        				plantOrHarvest(floorPot, currentSeed);
         				repaint();
         			}
             	}
@@ -187,90 +213,20 @@ public class GraphicsPanel extends JPanel {
 	    
 	    // Box Garden Screen
 	    if (currentScene == 1) {
+	    	
+	    	
+	    	// (Graphics2D g2, Plot plot, String scene, String plotName, int seedXOffset, int seedYOffset, int sunflowerXOffset, int sunflowerYOffset)
+    		
 	    	BufferedImage background = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\background.png"));
 	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\foreground.png"));
 	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	
-	    	String filenamePlot1 = waterSaturatedSprite(plot1.getSoilWater(), "BoxGardenScreen", "Plot1");
-	    	BufferedImage plot1Img = imgFromFile(new File(filenamePlot1));
-    		g2.drawImage(plot1Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot1.getX(), plot1.getY(), this);
-	    	
-    		String filenamePlot2 = waterSaturatedSprite(plot2.getSoilWater(), "BoxGardenScreen", "Plot2");
-    		BufferedImage plot2Img = imgFromFile(new File(filenamePlot2));
-    		g2.drawImage(plot2Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot2.getX(), plot2.getY(), this);
-	    	
-    		String filenamePlot3 = waterSaturatedSprite(plot3.getSoilWater(), "BoxGardenScreen", "Plot3");
-    		BufferedImage plot3Img = imgFromFile(new File(filenamePlot3));
-    		g2.drawImage(plot3Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot3.getX(), plot3.getY(), this);
-	    	
-    		String filenamePlot4 = waterSaturatedSprite(plot4.getSoilWater(), "BoxGardenScreen", "Plot4");
-    		BufferedImage plot4Img = imgFromFile(new File(filenamePlot4));
-    		g2.drawImage(plot4Img.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), plot4.getX(), plot4.getY(), this);
-    		
-    		String filenamePotPlot = waterSaturatedSprite(floorPot.getSoilWater(), "BoxGardenScreen", "potPlot");
-    		BufferedImage potPlotImg = imgFromFile(new File(filenamePotPlot));
-    		g2.drawImage(potPlotImg.getScaledInstance(width/3, height/2, Image.SCALE_AREA_AVERAGING), floorPot.getX(), floorPot.getY(), this);
-    		
-    		if (plot1.getPlant() != null) {
-    			String plot1PlantFilename = checkForGrowth(plot1);
-    			if (plot1PlantFilename != null) {
-    				if (plot1.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
-    					g2.drawImage(imgFromFile(new File(plot1PlantFilename)), plot1.getX() - 20, plot1.getY() - 250, this);
-    				}
-    				else {
-    					g2.drawImage(imgFromFile(new File(plot1PlantFilename)), plot1.getX() - 40, plot1.getY() - 80, this);
-    				}
-    			}
-    		}
-    		if (plot2.getPlant() != null) {
-    			String plot2PlantFilename = checkForGrowth(plot2);
-    			if (plot2PlantFilename != null) {
-    				if (plot2.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
-    					g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() - 20, plot2.getY() - 260, this);
-    				}
-    				else {
-    					g2.drawImage(imgFromFile(new File(plot2PlantFilename)), plot2.getX() - 40, plot2.getY() - 80, this);
-    				}
-    			}
-    		}
-    		if (plot3.getPlant() != null) {
-    			String plot3PlantFilename = checkForGrowth(plot3);
-    			if (plot3PlantFilename != null) {
-    				if (plot3.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
-    					g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() - 20, plot3.getY() - 270, this);
-    				}
-    				else {
-    					g2.drawImage(imgFromFile(new File(plot3PlantFilename)), plot3.getX() - 40, plot3.getY() - 80, this);
-    				}
-    			}
-    		}
-    		if (plot4.getPlant() != null) {
-    			String plot4PlantFilename = checkForGrowth(plot4);
-    			if (plot4PlantFilename != null) {
-    				if (plot4.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
-    					g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 20, plot4.getY() - 280, this);
-    				}
-    				else {
-    					g2.drawImage(imgFromFile(new File(plot4PlantFilename)), plot4.getX() - 40, plot4.getY() - 80, this);
-    				}
-    			}
-    		}
-    		if (floorPot.getPlant() != null) {
-    			String potPlotPlantFilename = checkForGrowth(floorPot);
-    			if (potPlotPlantFilename != null) {
-    				if (floorPot.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
-    					g2.drawImage(imgFromFile(new File(potPlotPlantFilename)), floorPot.getX() - 25, floorPot.getY() - 290, this);
-    				}
-    				else {
-    					g2.drawImage(imgFromFile(new File(potPlotPlantFilename)), floorPot.getX() + 100, floorPot.getY() - 80, this);
-    				}
-    			}
-    		}
-    		
-    		
-    		g2.drawImage(imgFromFile(floorPot.getSprite()), floorPot.getX(), floorPot.getY(), this);
-	    	
+	    	drawPlot(g2, plot1, "BoxGardenScreen", "Plot1", -40, -80, -20, -250);
+	    	drawPlot(g2, plot2, "BoxGardenScreen", "Plot2", -40, -80, -20, -260);
+	    	drawPlot(g2, plot3, "BoxGardenScreen", "Plot3", -40, -80, -20, -270);
+	    	drawPlot(g2, plot4, "BoxGardenScreen", "Plot2", -40, -80, -20, -280);
+	    	drawPlot(g2, floorPot, "BoxGardenScreen", "PotPlot", 100, -80, -25, -290);
 	    }
 	   // Shelves Screen
 	    else if (currentScene == 2) {
@@ -278,6 +234,8 @@ public class GraphicsPanel extends JPanel {
 	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\ShelvesScreen\\foreground.png"));
 	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
+	    	
+	    	drawPlot(g2, purplePot1, "ShelvesScreen", "PurplePotPlot", -40, -80, -20, -250);
 	    }
 	    // Table Screen
 	    else if (currentScene == 3) {
@@ -286,6 +244,34 @@ public class GraphicsPanel extends JPanel {
 	    	BufferedImage foreground = imgFromFile(new File("src\\greenhouseManager\\Resources\\TableScreen\\foreground.png"));
 	    	g2.drawImage(foreground.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
 	    }
+	}
+
+	/**
+	 * 
+	 * @param g2
+	 * @param plot
+	 * @param scene
+	 * @param plotName
+	 * @param seedXOffset
+	 * @param seedYOffset
+	 * @param sunflowerXOffset
+	 * @param sunflowerYOffset
+	 */
+	private void drawPlot(Graphics2D g2, Plot plot, String scene, String plotName, int seedXOffset, int seedYOffset, int sunflowerXOffset, int sunflowerYOffset) {
+		String filenamePlot = waterSaturatedSprite(plot.getSoilWater(), scene, plotName);
+		BufferedImage plotImg = imgFromFile(new File(filenamePlot));
+		g2.drawImage(plotImg.getScaledInstance(this.getWidth()/3, this.getHeight()/2, Image.SCALE_AREA_AVERAGING), plot.getX(), plot.getY(), this);
+		if (plot.getPlant() != null) {
+			String plotPlantFilename = checkForGrowth(plot);
+			if (plotPlantFilename != null) {
+				if (plot.getPlant().equals(Greenhouse.getPlantTypes().get("Sunflower"))) {
+					g2.drawImage(imgFromFile(new File(plotPlantFilename)), plot.getX() + sunflowerXOffset, plot.getY() + sunflowerYOffset, this);
+				}
+				else {
+					g2.drawImage(imgFromFile(new File(plotPlantFilename)), plot.getX() + seedXOffset, plot.getY() + seedYOffset, this);
+				}
+			}
+		}
 	}
 	
 	/**
@@ -355,7 +341,7 @@ public class GraphicsPanel extends JPanel {
 				filename = "src\\greenhouseManager\\Resources\\" + screenFolder + "\\" + plotName + "\\" + plotName + "At100%.png";
 			}
 			else {
-				filename = "src\\greenhouseManager\\Resources\\" + screenFolder + "\\" + plotName;
+				filename = "src\\greenhouseManager\\Resources\\" + screenFolder + "\\" + plotName + ".png";
 			}
 		}
 		else {
@@ -370,7 +356,7 @@ public class GraphicsPanel extends JPanel {
 	 * @param plot
 	 * @param currentSeed
 	 */
-	private void plantProgression(Plot plot, Seed currentSeed) {
+	private void plantOrHarvest(Plot plot, Seed currentSeed) {
 		if (currentSeed == null) {
 			return;
 		}
@@ -379,12 +365,8 @@ public class GraphicsPanel extends JPanel {
 			MainFrame.getGreenhouse().addPlant(plot.getPlant(), plot);
 			plot.getPlant().setDayPlanted(MainFrame.getGreenhouse().getCurrentDay());
 		}
-		/*
-		else if (!plot.getPlant().isMature() && plot.getSoilWater() >= 0.25 && plot.getSunPos() == plot.getPlant().getSunReqs()){
-			plot.getPlant().advanceGrowth();
-		}*/
 		else if (plot.getPlant().isMature()) {
-			plot.harvest(inventory, 1);
+			plot.harvest(MainFrame.getGreenhouse().getInventory(), 1);
 			plot.getPlant().setGrowthStage(GrowthStage.PLANT);
 			if (plot.getPlant().getClass() == Produce.class) {
 				((Produce) plot.getPlant()).setGrowthStageNum(((Produce) plot.getPlant()).getGrowthStageNum() - 1);
@@ -435,13 +417,13 @@ public class GraphicsPanel extends JPanel {
     private final String[] scenes = {
         "Entrance",
         "Left Side - Box Garden",
-        "Right Side - Shelf Gardens",
+        "Right Side - Shelf Garden",
         "Back Wall"
     };
 
     // Scene image locations
     private final String[] imagePaths = {
-    	    "/greenhouseManager/Resources/PrototypeAssets/background.png",
+    	    "/greenhouseManager/Resources/entrance.png",
     	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
     	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
     	    "/greenhouseManager/Resources/PrototypeAssets/blankTemplate.png",
@@ -459,13 +441,15 @@ public class GraphicsPanel extends JPanel {
     private JLabel moneyLabel;
 
     private SceneImage sceneImage;
+    // GUI components
     private JPanel inventoryPanel;
+    private JPanel seedShopPanel;
 
     // Player money
     private int money = 50;
 
     // Player inventory
-    private final Map<String, Integer> inventory = new LinkedHashMap<>();
+    private final Inventory inventory = MainFrame.getGreenhouse().getInventory();
 
     // Seed packet prices
     private final Map<String, Integer> seedPrices = new LinkedHashMap<>();
@@ -481,20 +465,24 @@ public class GraphicsPanel extends JPanel {
 
     // Selected seed packet
     private String selectedSeed = null;
+    
+    LinearProbingHashST<String, JButton> seedButtons = new LinearProbingHashST<>();
 
 private void initializeInventory() {
 
-    inventory.put("Tomato", 3);
-    inventory.put("Basil", 2);
-    inventory.put("Strawberry", 1);
-    inventory.put("Tomato Seed", 3);
-    inventory.put("Basil Seed", 2);
-    inventory.put("Hydrangea Seed", 2);
-    inventory.put("Strawberry Seed", 2);
-    inventory.put("Blackberry Seed", 2);
-    inventory.put("Carrot Seed", 2);
-    inventory.put("Mint Seed", 2);
-    inventory.put("Sunflower Seed", 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").clone(), 3);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Basil").clone(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").clone(), 1);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Tomato").getSeed(), 3);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Basil").getSeed(), 2);
+    
+    inventory.addItem(Greenhouse.getPlantTypes().get("Hydrangea").getSeed().clone(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Strawberry").getSeed().clone(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Blackberry").getSeed().clone(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Carrot").getSeed().clone(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Mint").getSeed().clone(), 2);
+    inventory.addItem(Greenhouse.getPlantTypes().get("Sunflower").getSeed().clone(), 2);
+    
 
     plantPrices.put("Tomato", 15);
     plantPrices.put("Basil", 10);
@@ -505,6 +493,7 @@ private void initializeInventory() {
     plantPrices.put("Mint", 10);
     plantPrices.put("Sunflower", 20);
     
+    /*
     seedPrices.put("Tomato Seed", 10);
     seedPrices.put("Basil Seed", 8);
     seedPrices.put("Strawberry Seed", 20);
@@ -513,6 +502,7 @@ private void initializeInventory() {
     seedPrices.put("Carrot Seed", 8);
     seedPrices.put("Mint Seed", 8);
     seedPrices.put("Sunflower Seed", 18);
+    */
 
     plantIcons.put("Tomato","/greenhouseManager/Resources/items/tomato.png");
     plantIcons.put("Basil","/greenhouseManager/Resources/items/basil.png");
@@ -533,6 +523,43 @@ private void initializeInventory() {
     plantIcons.put("Sunflower Seed", "/greenhouseManager/Resources/items/SeedPackets/sunflowerSeed.png");
 }
 
+	/**
+	 * Initializes the prices of all seeds.
+	 */
+	private void initializeSeedPrices() {
+	
+	    seedPrices.put("Tomato Seed", 10);
+	    seedPrices.put("Basil Seed", 8);
+	    seedPrices.put("Strawberry Seed", 20);
+	    seedPrices.put("Hydrangea Seed", 15);
+	    seedPrices.put("Blackberry Seed", 20);
+	    seedPrices.put("Carrot Seed", 8);
+	    seedPrices.put("Mint Seed", 8);
+	    seedPrices.put("Sunflower Seed", 18);
+	}
+	
+	/**
+     * Returns the player's current money.
+     *
+     * @return the player's money
+     */
+    public int getMoney() {
+        return money;
+    }
+
+    /**
+     * Sets the player's money.
+     *
+     * @param money the new money amount
+     */
+    public void setMoney(int money) {
+
+        this.money = Math.max(0, money);
+
+        updateInventory();
+
+        repaint();
+    }
 
     // Top section: title and player money
     private void createHeader() {
@@ -588,14 +615,14 @@ private void initializeInventory() {
                     }
 
                     try {
-
+                    	
                         Transferable transferable =
                             support.getTransferable();
 
                         String plantName = (String)
                             transferable.getTransferData(DataFlavor.stringFlavor);
 
-                        return sellPlant(plantName);
+                        return sellPlant(Greenhouse.getPlantTypes().get(plantName));
 
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -641,20 +668,180 @@ private void initializeInventory() {
         sceneImage.add(rightButton);
     }
 	
-	
-	    // Bottom inventory bar
-	
-	
-    private void createInventory() {
+    
+    /**
+     * Creates the inventory bar at the bottom of the screen.
+     */
+    private void createInventoryBar() {
 
-        inventoryPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+        inventoryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
 
-        inventoryPanel.setBackground(new Color(70, 65, 48, 220));
-        inventoryPanel.setBorder(BorderFactory.createLineBorder(new Color(190, 170, 120), 2));
+        inventoryPanel.setBackground(new Color(70, 55, 40));
 
-        sceneImage.add(inventoryPanel);
+        inventoryPanel.setBorder(
+                BorderFactory.createTitledBorder(
+                        BorderFactory.createLineBorder(Color.WHITE),
+                        "Inventory",
+                        0,
+                        0,
+                        new Font("Arial", Font.BOLD, 14),
+                        Color.WHITE));
 
+        inventoryPanel.setOpaque(true);
+
+        add(inventoryPanel, BorderLayout.SOUTH);
+        
         updateInventory();
+    }
+    
+    /**
+     * Activates the seed buy buttons that correspond to seeds that are unlocked. 
+     * @param activeSeedSelling
+     * @param seedButtons
+     */
+	private void activateBuyableSeeds(LinearProbingHashST<String, Boolean> activeSeedSelling,
+			LinearProbingHashST<String, JButton> seedButtons) {
+		for (String plantName : seedButtons.keys()) {
+			JButton seedButton = seedButtons.get(plantName);
+		    if ((activeSeedSelling.get(plantName.split(" ")[0]) != null) && (activeSeedSelling.get(plantName.split(" ")[0]) == false)) {
+		    	seedButton.setEnabled(false);
+		    }
+		    else {
+		    	seedButton.setEnabled(true);
+		    }
+		}
+	}
+
+    /**
+     * Checks which seeds are buyable and returns a LinearProbingHashST of plant names
+     * and a boolean representing whether that plant's seed can be purchased.
+     * @return activeSeedSelling specifying which seeds can be bought
+     */
+	public LinearProbingHashST<String, Boolean> checkBuyableSeeds() {
+		LinearProbingHashST<String, Boolean> activeSeedSelling = new LinearProbingHashST<>();
+        EdgeWeightedSymbolDigraph symGraph = MainFrame.getMainFrame().getSeedUnlockDigraph();
+        
+        for (String plantName : Greenhouse.getPlantTypes().keys()) {
+        	DirectedEdge unlockedPlantEdge = symGraph.singleAdj(symGraph.indexOf(plantName)); // the edge that connects to the single seed this plant unlocks
+            if ((unlockedPlantEdge != null) && (MainFrame.getGreenhouse().getPlantCounts().get(plantName) >= unlockedPlantEdge.weight())) {
+            	activeSeedSelling.put(symGraph.nameOf(unlockedPlantEdge.to()), true);
+            }
+            else {
+            	if (plantName == "Tomato") { // special case for starting seed
+            		activeSeedSelling.put(plantName, true);
+            	}
+            	else {
+            		activeSeedSelling.put(plantName, false);
+            	}
+            }
+        }
+        
+        activateBuyableSeeds(activeSeedSelling, seedButtons);
+        
+		return activeSeedSelling;
+	}
+    
+    /**
+     * Creates the seed shop and its purchase buttons.
+     */
+    private void createSeedShop() {
+
+        seedShopPanel = new JPanel(new GridLayout(0, 1, 5, 5));
+
+        seedShopPanel.setBorder(
+                BorderFactory.createTitledBorder("Seed Shop"));
+
+        seedShopPanel.setBackground(new Color(230, 220, 190));
+        
+        LinearProbingHashST<String, Boolean> activeSeedSelling = checkBuyableSeeds();
+
+        for (String seedName : seedPrices.keySet()) {
+        	
+            int price = seedPrices.get(seedName);
+
+            JButton seedButton = new JButton(
+                    seedName + "s - $" + price);
+
+            seedButton.addActionListener(e -> buySeed(seedName));
+
+            seedShopPanel.add(seedButton);
+            seedButtons.put(seedName, seedButton);
+            
+            activateBuyableSeeds(activeSeedSelling, seedButtons);
+        }
+
+        JScrollPane scrollPane = new JScrollPane(seedShopPanel);
+
+        scrollPane.setPreferredSize(new java.awt.Dimension(210, 400));
+
+        add(scrollPane, BorderLayout.EAST);
+    }
+
+    /**
+     * Purchases seeds and adds them to the player's inventory.
+     *
+     * @param seedName the name of the seed
+     */
+    @SuppressWarnings("static-access")
+	private void buySeed(String seedName) {
+
+        Integer price = seedPrices.get(seedName);
+
+        if (price == null) {
+            return;
+        }
+
+        if (money < price) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "You don't have enough money!",
+                    "Insufficient Funds",
+                    JOptionPane.WARNING_MESSAGE);
+
+            return;
+        }
+
+        Greenhouse greenhouse = MainFrame.getGreenhouse();
+
+        Plant plant = greenhouse.getPlantTypes().get(seedName.split(" ")[0]);
+
+        if (plant == null || plant.getSeed() == null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "This seed is currently unavailable!",
+                    "Purchase Error",
+                    JOptionPane.ERROR_MESSAGE);
+
+            return;
+        }
+
+        Seed seed = plant.getSeed();
+
+        // Deduct the purchase price
+        money -= price;
+
+        // Add the purchased seed to inventory
+        if (greenhouse.getInventory().containsItem(seed)) {
+        	greenhouse.getInventory().addItem(seed, greenhouse.getInventory().getItemCount(seed) + 1);
+        }
+        else {
+        	greenhouse.getInventory().addItem(seed, 1);
+        }
+
+        // Refresh the interface
+        updateInventory();
+
+        repaint();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Successfully purchased " + seedName + "s!\n\n"
+                + "Price: $" + price + "\n"
+                + "Remaining Money: $" + money,
+                "Purchase Successful",
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
 
@@ -665,13 +852,14 @@ private void initializeInventory() {
 
         int slot = 0;
 
-        for (String itemName : inventory.keySet()) {
-
+        for (Item item : inventory.getItems().keys()) { //String itemName : inventory.keySet()
+        	String itemName = item.getName();
+        	
             if (slot >= 9) {
                 break;
             }
 
-            int quantity = inventory.get(itemName);
+            int quantity = inventory.getItemCount(item);
 
             JButton itemButton = new JButton();
 
@@ -696,7 +884,7 @@ private void initializeInventory() {
 
                 itemButton.addActionListener(e -> {
 
-                    if (inventory.get(itemName) > 0) {
+                    if (inventory.getItemCount(item) > 0) {
                         selectedSeed = itemName;
                         updateInventory();
                     }
@@ -804,20 +992,21 @@ private void initializeInventory() {
 
 
     // Sell one harvested vegetable
-    private boolean sellPlant(String plantName) {
-
+    private boolean sellPlant(Plant plant) {
+    	String plantName = plant.getName();
+    	
         if (seedPrices.containsKey(plantName)) {
             return false;
         }
 
-        Integer quantity = inventory.get(plantName);
+        Integer quantity = inventory.getItemCount(plant);
         Integer price = plantPrices.get(plantName);
 
         if (quantity == null || quantity <= 0 || price == null) {
             return false;
         }
 
-        inventory.put(plantName, quantity - 1);
+        inventory.addItem(plant, quantity - 1);
 
         money += price;
 
@@ -854,6 +1043,7 @@ private void initializeInventory() {
 
         // Chest only exists on the back wall
         chestButton.setVisible(currentScene == BACK_WALL);
+        seedShopPanel.setVisible(currentScene == BACK_WALL);
 
         chestButton.setText("SELL CHEST");
 
@@ -915,8 +1105,7 @@ private void initializeInventory() {
             // Invisible selling drop zone
             chestButton.setBounds((int)(width * 0.72),(int)(height * 0.30),(int)(width * 0.25),(int)(height * 0.45));
         } 
-
-
+        
         @Override
         protected void paintComponent(Graphics g) {
 

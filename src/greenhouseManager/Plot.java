@@ -1,7 +1,6 @@
 package greenhouseManager;
 
 import java.io.File;
-import java.util.Map;
 
 /**
  * A single plot of soil that can be used to grow one Plant.
@@ -65,12 +64,12 @@ public class Plot {
 	/**
 	 * 
 	 */
-	public int harvest(Map<String, Integer> inventory, int amount) {
-		if (inventory.containsKey(plant.getName())) {
-			inventory.put(plant.getName(), inventory.get(plant.getName()) + amount); // increments the count of plant by amount
+	public int harvest(Inventory inventory, int amount) {
+		if (inventory.containsItem(plant)) {
+			inventory.addItem(plant, inventory.getItemCount(plant) + amount); // increments the count of plant by amount
 		}
 		else {
-			inventory.put(plant.getName(), amount);
+			inventory.addItem(plant, amount);
 		}
 		return amount;
 	}
@@ -79,8 +78,7 @@ public class Plot {
 	 * 
 	 */
 	public boolean isEmpty() {
-		return false;
-		// TODO
+		return plant == null;
 	}
 
 	/**

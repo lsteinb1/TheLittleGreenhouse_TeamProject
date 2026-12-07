@@ -5,7 +5,7 @@ package greenhouseManager;
  * 
  * @author Lydia
  */
-public abstract class Item implements Comparable<Item> {
+public abstract class Item implements Comparable<Item>, Cloneable {
 	/**
 	 * The name of the item.
 	 */
@@ -25,14 +25,9 @@ public abstract class Item implements Comparable<Item> {
 		this.sellPrice = sellPrice;
 	}
 
-	public static void sell() {
-		// TODO
-	}
-
 	@Override
 	public int compareTo(Item o) {
-		// TODO Auto-generated method stub
-		return 0;
+		return sellPrice - o.getSellPrice();
 	}
 
 	/**
@@ -47,5 +42,33 @@ public abstract class Item implements Comparable<Item> {
 	 */
 	public int getSellPrice() {
 		return sellPrice;
+	}
+	
+	@Override
+	protected abstract Item clone();
+	
+	/**
+	 * Checks if the two Items are instances of the same Item
+	 * 
+	 * @param plant
+	 * @return
+	 */
+	public boolean equals(Item item) {
+		if (this.getClass() == item.getClass()) {
+			if(this.getName() == item.getName()) {
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
+		else {
+			return false;
+		}
+	}
+
+	@Override
+	public int hashCode() {
+		return super.hashCode();
 	}
 }
