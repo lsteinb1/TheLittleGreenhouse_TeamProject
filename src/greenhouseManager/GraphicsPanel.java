@@ -756,7 +756,7 @@ private void initializeInventory() {
 		    	seedButton.setEnabled(true);
 		    }
 		    else {
-		    	if (plantName == "Tomato Seed" || plantName == "Basil Seed" || plantName == "Strawberry Seed") {
+		    	if (plantName == "Tomato Seed" || plantName == "Basil Seed" || plantName == "Strawberry Seed") { // special case for starting seeds
 		    		seedButton.setEnabled(true);
 		    	}
 		    	else {
@@ -781,10 +781,7 @@ private void initializeInventory() {
             	activeSeedSelling.put(symGraph.nameOf(unlockedPlantEdge.to()), true);
             }
             else {
-            	if (plantName == "Tomato") { // special case for starting seed
-            		activeSeedSelling.put(plantName, true);
-            	}
-            	else if (unlockedPlantEdge != null) {
+            	if (unlockedPlantEdge != null) {
             		activeSeedSelling.put(symGraph.nameOf(unlockedPlantEdge.to()), false);
             	}
 
