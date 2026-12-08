@@ -16,7 +16,7 @@ import edu.princeton.cs.algs4.Topological;
  * Initializes and manages the main game window.
  * Creates the greenhouse, gardens, plots, and graphics panel.
  *
- * @author Lydia
+ * @author Lydia + Rowan
  */
 @SuppressWarnings("serial")
 public class MainFrame extends JFrame {
@@ -47,7 +47,7 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        setSize(smallSize);
+        setSize(largeSize);
         setMinimumSize(smallSize);
         setMaximumSize(largeSize);
         setPreferredSize(largeSize);
