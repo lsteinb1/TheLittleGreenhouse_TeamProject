@@ -9,6 +9,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import edu.princeton.cs.algs4.DijkstraSP;
+import edu.princeton.cs.algs4.DirectedEdge;
 import edu.princeton.cs.algs4.LinearProbingHashST;
 import edu.princeton.cs.algs4.Topological;
 
@@ -33,7 +34,9 @@ public class MainFrame extends JFrame {
 
     private EdgeWeightedSymbolDigraph seedUnlockDigraph;
     private Topological seedUnlockOrder;
-    private DijkstraSP seedUnlockPaths;
+    private DijkstraSP seedUnlockPathsBasil;
+    private DijkstraSP seedUnlockPathsTomato;
+    private DijkstraSP seedUnlockPathsStrawberry;
 
     /**
      * Initializes the main JFrame and game environment.
@@ -184,10 +187,31 @@ public class MainFrame extends JFrame {
 
         seedUnlockOrder = new Topological(
                 seedUnlockDigraph.digraph());
+        	
 
-        seedUnlockPaths = new DijkstraSP(
+        seedUnlockPathsBasil = new DijkstraSP(
                 seedUnlockDigraph.digraph(), 0);
         
+        seedUnlockPathsTomato = new DijkstraSP(
+                seedUnlockDigraph.digraph(), 2);
+        
+        seedUnlockPathsStrawberry = new DijkstraSP(
+                seedUnlockDigraph.digraph(), 5);
+        
+        System.out.print("Seed Unlock Order from Basil: ");
+        for (DirectedEdge edge : seedUnlockPathsBasil.pathTo(7)) {
+        	System.out.print(seedUnlockDigraph.nameOf(edge.to()) + " ");
+        }
+        
+        System.out.print("\nSeed Unlock Order from Tomato: ");
+        for (DirectedEdge edge : seedUnlockPathsTomato.pathTo(3)) {
+        	System.out.print(seedUnlockDigraph.nameOf(edge.to()) + " ");
+        }
+        
+        System.out.print("\nSeed Unlock Order from Strawberry: ");
+        for (DirectedEdge edge : seedUnlockPathsStrawberry.pathTo(6)) {
+        	System.out.print(seedUnlockDigraph.nameOf(edge.to()) + " ");
+        }
     }
 
     /**
@@ -246,15 +270,31 @@ public class MainFrame extends JFrame {
     }
 
     /**
-     * Returns the shortest paths for seed unlocks.
+     * Returns the shortest paths for seed unlocks, starting from Basil.
      *
      * @return the shortest paths
      */
-    public DijkstraSP getSeedUnlockPaths() {
-        return seedUnlockPaths;
+    public DijkstraSP getSeedUnlockPathsBasil() {
+        return seedUnlockPathsBasil;
     }
 
     /**
+     * Returns the shortest paths for seed unlocks, starting from Tomato.
+	 * @return the seedUnlockPathsTomato
+	 */
+	public DijkstraSP getSeedUnlockPathsTomato() {
+		return seedUnlockPathsTomato;
+	}
+
+	/**
+	 * Returns the shortest paths for seed unlocks, starting from Strawberry.
+	 * @return the seedUnlockPathsStrawberry
+	 */
+	public DijkstraSP getSeedUnlockPathsStrawberry() {
+		return seedUnlockPathsStrawberry;
+	}
+
+	/**
      * Launches the game.
      *
      * @param args command-line arguments
