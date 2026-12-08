@@ -3,7 +3,7 @@ package greenhouseManager;
 /**
  * An obtainable object in the game that can be kept in the Inventory.
  * 
- * @author Lydia
+ * @author Lydia + Rowan
  */
 public abstract class Item implements Comparable<Item>, Cloneable {
 	/**

@@ -7,6 +7,8 @@ import edu.princeton.cs.algs4.RedBlackBST;
  * Manages the player's inventory.
  * Stores items and their quantities.
  * Items of the same type stack together.
+ * 
+ * @author Rowan + Lydia
  */
 public class Inventory {
 

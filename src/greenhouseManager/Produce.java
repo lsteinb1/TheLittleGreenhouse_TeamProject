@@ -4,7 +4,7 @@ import edu.princeton.cs.algs4.LinearProbingHashST;
 
 
 /**
- * A Plant classified as a vegetable.
+ * A Plant classified as a type of produce - fruit, vegetable, or herb.
  * 
  * @author Lydia
  * 

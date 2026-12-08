@@ -268,9 +268,6 @@ public class GraphicsPanel extends JPanel {
 	    
 	    // Box Garden Screen
 	    if (currentScene == 1) {
-	    	
-	    	
-	    	// (Graphics2D g2, Plot plot, String scene, String plotName, int seedXOffset, int seedYOffset, int sunflowerXOffset, int sunflowerYOffset)
     		
 	    	BufferedImage background = imgFromFile(new File("src\\greenhouseManager\\Resources\\BoxGardenScreen\\background.png"));
 	    	g2.drawImage(background.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, this);
